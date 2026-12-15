@@ -23,6 +23,7 @@ Development-process log for agents. Product history is in `git log`; there is no
 - `scripts/convert-characters.ts`: expected character count 60 -> 61. `data/characters.json` regenerated (78 added lines, no other entry changed).
 - First attempt at the `Substats` line had only 2 parseable stats and failed the `echoScore.test.ts` check; fixed by listing ER > HP% > HP > CRIT DMG > CRIT Rate.
 - CI confirmed green on GitHub for both pushes (KNOWN_ISSUES item 5 updated). Verified: 96 tests pass, `svelte-check` 0/0, build 136 pages, Lily page shows build advice in both languages.
+- Lily's entry is marked provisional (`NEEDS_UPDATE` comment in `spectro.md`, `KNOWN_ISSUES.md` item 17): her best team is probably not released yet, so Teams/Notes/Sequences should be re-checked when a new Unison or Echo Skill character arrives (patch 4.0, 2026-12-22 or later) or she reruns.
 
 ## 2026-12-15 (second change set)
 
