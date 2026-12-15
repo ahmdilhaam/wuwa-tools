@@ -15,7 +15,14 @@ Development-process log for agents. Product history is in `git log`; there is no
 - Translations: added 16 Lily skill templates (`skills/lily.id.json`), 7 weapon passive templates, re-keyed 1 Hsin template (upstream fixed a typo), removed 4 stale weapon overlay keys. `i18n:apply` reports 0 missing.
 - Home page weapon count 124 -> 125.
 - `scripts/sync-encore.test.ts`: the skill round-trip test now compares skill files against `characters.json` slugs instead of a hardcoded 60.
-- Lily has no build advice (KNOWN_ISSUES item 16). Verified: 96 tests pass, `svelte-check` 0/0, build 136 pages.
+- Verified: 96 tests pass, `svelte-check` 0/0, build 136 pages.
+
+## 2026-12-15 (fourth change set: Lily build advice)
+
+- `reference/wuwa-core/references/characters/spectro.md` + `index.md`: new Lily entry (patch 3.8) from Prydwen, Game8, WuWa Wiki and Wutheringlab, cross-checked against encore.moe kit data; places where the guides disagree are noted in the entry. Written by the assistant from those pages, not reviewed by a human.
+- `scripts/convert-characters.ts`: expected character count 60 -> 61. `data/characters.json` regenerated (78 added lines, no other entry changed).
+- First attempt at the `Substats` line had only 2 parseable stats and failed the `echoScore.test.ts` check; fixed by listing ER > HP% > HP > CRIT DMG > CRIT Rate.
+- CI confirmed green on GitHub for both pushes (KNOWN_ISSUES item 5 updated). Verified: 96 tests pass, `svelte-check` 0/0, build 136 pages, Lily page shows build advice in both languages.
 
 ## 2026-12-15 (second change set)
 

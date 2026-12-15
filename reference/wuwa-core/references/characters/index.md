@@ -1,6 +1,6 @@
 # Character Index
 
-**Last Updated:** June 29, 2026 | **Source:** Prydwen.gg / Game8 / Wutheringlab (cross-referenced)
+**Last Updated:** December 15, 2026 | **Source:** Prydwen.gg / Game8 / Wutheringlab (cross-referenced)
 
 Quick reference to find any character's build data. All files are fully populated — no stubs.
 
@@ -22,7 +22,7 @@ Sanhua, Baizhi, Lingyang, Zhezhi, Youhu, Carlotta, Lucilla, Hiyuki, Suisui
 Taoqi, Danjin, Camellya, Rover (Havoc), Roccia, Cantarella, Phrolova, Chisa, Yangyang: Xuanling
 
 ## Spectro — `characters/spectro.md`
-Verina, Rover (Spectro), Jinhsi, Shorekeeper, Phoebe, Zani, Lynae, Luuk Herssen, Lucy (Collab)
+Verina, Rover (Spectro), Jinhsi, Shorekeeper, Phoebe, Zani, Lynae, Luuk Herssen, Lucy (Collab), Lily
 
 ---
 

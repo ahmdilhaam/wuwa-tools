@@ -74,5 +74,5 @@ Query keys (single mode): numeric `lv st cr cd mv sl fd eb tb gb cb amp sp elv r
 
 ## 9. Build library data
 
-- Build advice per character is hand-curated markdown converted to JSON; text stays English by design. 60/61 characters have build data in `characters.json` (Lily has none, see `KNOWN_ISSUES.md` item 16); `ROADMAP.md` item 7 marked done.
+- Build advice per character is hand-curated markdown converted to JSON; text stays English by design. 61/61 characters have build data in `characters.json`; `reference/**` is not synced, so every new character needs a hand-written entry (see `KNOWN_ISSUES.md` item 16); `ROADMAP.md` item 7 marked done.
 - Display joins game data (authoritative name/element/rarity/weapon/icon) with build advice by slug.

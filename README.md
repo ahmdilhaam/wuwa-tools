@@ -5,7 +5,7 @@ Damage calculator and build library for Wuthering Waves, in Indonesian and Engli
 ## Features
 
 - **Damage calculator** — calculate a single hit or compare two builds side by side. Pick a resonator, skill, and hit to fill in the official motion value, choose from 159 enemies, and see how each factor (bonus, DEF, RES, crit) changes the result.
-- **Resonators** — 61 characters (60 with build recommendations) (echoes, weapons, stats, teams, rotation), motion values per skill level, and sequences S1–S6.
+- **Resonators** — 61 characters with build recommendations (echoes, weapons, stats, teams, rotation), motion values per skill level, and sequences S1–S6.
 - **Echo sets, weapons, mechanics** — sonata set bonuses, weapon stats and passives, general build rules, and substat roll ranges.
 
 ## Data

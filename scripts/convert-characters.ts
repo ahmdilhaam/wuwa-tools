@@ -179,8 +179,8 @@ for (const el of elements) {
 	flush();
 }
 
-if (characters.length !== 60) {
-	console.error(`Jumlah karakter ${characters.length}, diharapkan 60`);
+if (characters.length !== 61) {
+	console.error(`Jumlah karakter ${characters.length}, diharapkan 61`);
 	process.exit(1);
 }
 

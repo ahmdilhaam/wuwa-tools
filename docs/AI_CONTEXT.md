@@ -34,7 +34,7 @@ See `docs/DECISIONS/` (ADR-001..005): static prerender, committed generated data
 
 ## Data overview
 
-No database. Source of truth = committed JSON under `src/lib/data/`. Counts at last sync (`game/meta.json`, 2026-12-15): 61 characters (60 with build advice), 125 weapons, 37 sonata sets, 271 echoes, 159 monsters with resistances. See `DATA_MODEL.md`.
+No database. Source of truth = committed JSON under `src/lib/data/`. Counts at last sync (`game/meta.json`, 2026-12-15): 61 characters (all with build advice), 125 weapons, 37 sonata sets, 271 echoes, 159 monsters with resistances. See `DATA_MODEL.md`.
 
 ## Important files
 
