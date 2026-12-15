@@ -5739,6 +5739,7 @@
 			"value": "Lily's kit at 260% ER: Dream Aroma 7% team ATK per stack for 4 Intro Skills (28%), Silvered Dream (passed on by Outro within 6s of a Forte finisher, 30s) gives the active Resonator 7% ATK per Unison Boon stack (up to 4, Unison Response only) plus 10% Echo Skill CRIT Rate and 20% Echo Skill CRIT DMG, and her Outro gives all Resonators 25% All DMG Amplification for 30s. Liberation lasts 50s, heals the active Resonator every 3s and pulls enemies in. She is a Unison and Echo Skill support (first of either type) that plays much like Shorekeeper; for non-Unison, non-Echo teams Shorekeeper is usually stronger (Shorekeeper gives universal CRIT buffs at S0, Lily only from S2). Her niche is Unison and Echo Skill teams, and she provides 2 Vigor in Endstate Matrix. Prydwen rates her T0 in Tower of Adversity and Whimpering Wastes; her ATK buff is only fully used by S6 Hsin and her final team may not have released yet. Substat order follows Game8, WuWa Wiki and Wutheringlab (ER, then HP%, then HP); Prydwen instead ranks CRIT DMG and CRIT Rate right after ER. Beyond 260% ER her own damage is optional, so the CRIT stats are low priority.",
 			"items": []
 		},
-		"other": []
+		"other": [],
+		"needsUpdate": true
 	}
 ]

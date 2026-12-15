@@ -153,6 +153,7 @@
 	{#if !c}
 		<p class="notice">{t('library.detail.noBuildNotice')}</p>
 	{:else}
+		{#if c.needsUpdate}<p class="notice">{t('library.detail.notFinalNotice')}</p>{/if}
 		<div class="sections">
 			{#each blocks as { title, s }, i (i)}
 				<section class="sec">

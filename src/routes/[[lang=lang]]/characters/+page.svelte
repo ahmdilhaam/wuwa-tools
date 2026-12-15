@@ -82,6 +82,7 @@
 			<span class="line"><ElementChip element={c.element} /><span class="weapon muted">{c.weaponType}</span></span>
 			{#if build}
 				<span class="roles muted">{build.roles.join(' / ')}</span>
+				{#if build.needsUpdate}<span class="badge">{t('library.characters.notFinal')}</span>{/if}
 			{:else}
 				<span class="badge">{t('library.characters.noBuild')}</span>
 			{/if}

@@ -21,6 +21,7 @@ export const library_en = {
 		reset: 'Reset',
 		roleNote: 'The role filter only covers resonators that have build data.',
 		noBuild: 'No build data yet',
+		notFinal: 'Not final',
 		empty: 'No resonators match the filters.'
 	},
 	detail: {
@@ -29,6 +30,8 @@ export const library_en = {
 		source: 'Source: {source}',
 		subnavLabel: 'Page sections',
 		noBuildNotice: 'No build data for this resonator yet. The skill and sequence data below come from the game.',
+		notFinalNotice:
+			"This build advice is not final. This resonator's best team has probably not been released yet, so the recommendations may change after a new character or patch.",
 		gameTextEnglish: 'Game text (English)',
 		description: 'Description',
 		skillLevel: 'Skill level',

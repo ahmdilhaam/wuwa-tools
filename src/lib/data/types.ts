@@ -25,6 +25,8 @@ export interface Character {
 	rarity: 4 | 5 | null;
 	weaponType: WeaponType | null;
 	source: string | null;
+	/** Set only while the build advice is known to be outdated or incomplete (UI shows a "not final" label). */
+	needsUpdate?: true;
 	echo: CharacterSection[];
 	weapons: CharacterSection | null;
 	stats: CharacterSection | null;

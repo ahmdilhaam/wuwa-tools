@@ -150,6 +150,11 @@ for (const el of elements) {
 				last = null;
 				continue;
 			}
+			if (l === 'needs update') {
+				cur.c.needsUpdate = true;
+				last = null;
+				continue;
+			}
 			if (l.startsWith('rarity')) {
 				const rm = value.match(/(\d)★\s*(\w+)/);
 				if (rm) {

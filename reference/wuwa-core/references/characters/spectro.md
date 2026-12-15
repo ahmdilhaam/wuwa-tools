@@ -216,8 +216,8 @@
 
 ---
 
-<!-- NEEDS_UPDATE (Lily, patch 3.8): provisional. Her best team is probably not released yet (Prydwen: "her true best team is likely not released yet"; ATK buff only fully used by S6 Hsin). Re-check Teams, Notes and Sequences when a new Unison or Echo Skill character is released (patch 4.0 on 2026-12-22 or later) or when she reruns. Tracked in docs/AI/KNOWN_ISSUES.md item 17. -->
 ### Lily — Support / Healer / Buffer (Spectro)
+- **Needs update:** Lily's build advice is not final: her best team is probably not released yet (Prydwen: "her true best team is likely not released yet"; her ATK buff is only fully used by S6 Hsin). Re-check Teams, Notes and Sequences when a new Unison or Echo Skill character is released (patch 4.0 on 2026-12-22 or later) or when she reruns, then delete this line. Tracked in docs/AI/KNOWN_ISSUES.md item 17.
 **Source:** Prydwen (12 Nov 2026) — https://www.prydwen.gg/wuthering-waves/characters/lily | Game8 (27 Nov 2026) — https://game8.co/games/Wuthering-Waves/archives/629899 | WuWa Wiki (5 Dec 2026) — https://wuwawiki.com/characters/lily/ | Wutheringlab (14 Dec 2026) — https://wutheringlab.com/character/lily-build/ (patch 3.8, cross-referenced; kit numbers match encore.moe data)
 - **Echo:** Unison teams: 5pc Flower of Tinged Yearning, Formrender main (3-4-3-1-1; 10% ER when equipped in the main slot; set gives 10% team ATK after healing + 15% more ATK to Resonators who gain Unison or trigger Unison Response, 30s) | Echo Skill and general teams: 5pc Rejuvenating Glow, Fallacy of No Return main (4-3-3-1-1; +10% team ATK and +10% ER for Lily while its Echo Skill buff lasts, 20s; Rejuvenating Glow gives 15% team ATK after healing). Only Rejuvenating Glow works across all team types; Prydwen rates it her best general set, Game8 and WuWa Wiki prefer Flower of Tinged Yearning in the Unison team
   - 4-cost main stat: Healing Bonus or HP% (Game8, WuWa Wiki and Wutheringlab list Healing Bonus first; Prydwen lists HP%)

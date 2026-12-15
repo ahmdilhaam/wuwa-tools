@@ -19,6 +19,7 @@ export const library_id = {
 		reset: 'Atur ulang',
 		roleNote: 'Filter peran hanya mencakup yang sudah punya data build.',
 		noBuild: 'Belum ada data build',
+		notFinal: 'Belum final',
 		empty: 'Tidak ada resonator yang cocok dengan filter.'
 	},
 	detail: {
@@ -27,6 +28,8 @@ export const library_id = {
 		source: 'Sumber: {source}',
 		subnavLabel: 'Bagian halaman',
 		noBuildNotice: 'Belum ada data build untuk resonator ini. Data skill dan sequence di bawah berasal dari game.',
+		notFinalNotice:
+			'Saran build ini belum final. Tim terbaik resonator ini kemungkinan belum dirilis, jadi rekomendasi bisa berubah setelah karakter atau patch baru keluar.',
 		gameTextEnglish: 'Teks dari game (bahasa Inggris)',
 		description: 'Deskripsi',
 		skillLevel: 'Level skill',
