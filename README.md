@@ -14,6 +14,15 @@ Game data (skills, weapons, sonata sets, enemies) comes from [encore.moe](https:
 
 Want to run it locally or update the data? See [DEVELOPMENT.md](DEVELOPMENT.md).
 
+## Development
+
+Requires [bun](https://bun.sh). `bun install`, then `bun run dev`, `bun run test`, `bun run check`, `bun run build`. No database, containers, or environment variables are needed. See [DEVELOPMENT.md](DEVELOPMENT.md).
+
+## Documentation
+
+- AI agents start at [AGENTS.md](AGENTS.md); the knowledge base index is [docs/AI_CONTEXT.md](docs/AI_CONTEXT.md).
+- Planned work: [ROADMAP.md](ROADMAP.md).
+
 ## License
 
 Source code is released under the [MIT License](LICENSE).

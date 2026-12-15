@@ -1,0 +1,24 @@
+# Example: refresh data after a game patch (replaces generic "database migration")
+
+There is no database; "migration" = regenerating committed JSON. Full table in root `DEVELOPMENT.md`.
+
+## Flow
+
+1. `bun install` (if needed), then `bun run sync` (`--no-cache` to refetch; raw responses cached in `.cache/encore/`, git-ignored).
+   - Fetches characters, weapons, sonata sets, echoes, monsters from `https://api-v2.encore.moe/api`, self-hosts icons as content-hashed WebP (characters 160 px, others 96 px) under `static/img/{characters,weapons,skills,sonata,echoes}/`, writes `src/lib/data/game/*.json` and `skills/*.json`, applies Indonesian overlays, writes `meta.json`.
+   - Exits non-zero on invalid source data (`fail()` in `scripts/sync-encore.ts`).
+   - The summary lists untranslated templates, e.g. `16 templat belum diterjemahkan`.
+2. `bun run i18n:extract` writes `<slug>.source.json` and creates an empty `<slug>.id.json` for new characters (never overwrites overlays).
+3. Fill overlays (`src/lib/data/i18n/skills/<slug>.id.json`, `weapon-passives.id.json`): key = English template with `{0}`, `{1}`...; keep placeholders identical and follow `glossary.md`.
+4. `bun run i18n:apply` (add `--list` to print missing templates). Fails on placeholder mismatch.
+5. Build advice for new characters: update `reference/wuwa-core/references/characters/<element>.md`, then `bun scripts/convert-characters.ts` (prints a gap report).
+6. Review `git diff --stat src/lib/data/ static/img`, then `bun run test && bun run check && bun run build`.
+7. Commit `src/lib/data/i18n/` with the regenerated `src/lib/data/game/` together.
+
+## Pitfalls
+
+- Never hand-edit generated JSON; edits are overwritten on next sync.
+- Home page counts for weapons/sonata sets are hardcoded in `routes/[[lang=lang]]/+page.svelte` (`count: 37`, `count: 124`): update when counts change.
+- Enemy default `mourning-aix` and tests depending on enemy names can break if upstream renames.
+- Only `src/lib/data/game/meta.json` records when the last sync happened (2026-10-27 at audit time).
+- Weapon passive parsing is heuristic (`parseWeaponEffects`, `triggered` flag): spot-check new weapons in the calculator.
