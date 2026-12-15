@@ -42,9 +42,12 @@ const BASE = 'https://api-v2.encore.moe/api';
 const root = resolve(import.meta.dirname, '..');
 const cacheDir = resolve(root, '.cache/encore');
 const outDir = resolve(root, 'src/lib/data/game');
-const iconDir = resolve(root, 'static/img/characters');
+const imgRoot = resolve(root, 'static/img');
+const iconDir = resolve(imgRoot, 'characters');
 // Displayed at 32–132px; 160px keeps the total at ~470 KB for ~60 icons (192px q80 ~700 KB)
 const ICON_WIDTH = 160;
+// Weapon/skill/sonata/echo icons are shown at 24–36px; 96px covers 2x–3x displays at ~3 KB each
+const SMALL_ICON_WIDTH = 96;
 const NO_CACHE = process.argv.includes('--no-cache');
 const CONCURRENCY = 4;
 const TIMEOUT_MS = 30_000;
@@ -311,6 +314,51 @@ async function localizeCharacterIcons(chars: GameCharacter[]): Promise<number> {
 	return keep.size;
 }
 
+/**
+ * Self-host the remaining icons (weapons, skills, sonata sets, echoes) under static/img/<kind>/ as WebP with a content hash
+ * in the name (immutable caching, see vercel.json). Each distinct URL is fetched once; returns url -> local path.
+ * Empty URLs are ignored; already-local paths are passed through unchanged. Stale files in the folder are removed.
+ */
+async function localizeIcons(kind: string, urls: Iterable<string>): Promise<Map<string, string>> {
+	const dir = resolve(imgRoot, kind);
+	await mkdir(dir, { recursive: true });
+	const unique = [...new Set([...urls].filter((u) => u.startsWith('http')))];
+	const keep = new Set<string>();
+	const map = new Map<string, string>();
+	await mapPool(unique, async (url) => {
+		const src = await binary(url);
+		const out = await sharp(src).resize({ width: SMALL_ICON_WIDTH, withoutEnlargement: true }).webp({ quality: 75, effort: 6 }).toBuffer();
+		const stem = kebab(basename(new URL(url).pathname).replace(/\.[^.]+$/, ''));
+		const name = `${stem}.${createHash('sha256').update(out).digest('hex').slice(0, 8)}.webp`;
+		keep.add(name);
+		const file = resolve(dir, name);
+		if (!existsSync(file)) await writeFile(file, out);
+		map.set(url, `/img/${kind}/${name}`);
+	});
+	for (const f of await readdir(dir)) if (!keep.has(f)) await rm(resolve(dir, f));
+	return map;
+}
+
+/** Replace `icon` on each item with its local path (items without an icon stay untouched). */
+function applyIconMap(items: Array<{ icon?: string }>, map: Map<string, string>) {
+	for (const it of items) if (it.icon && map.has(it.icon)) it.icon = map.get(it.icon);
+}
+
+/** Skill files are already written by syncCharacters; rewrite them with local icon paths. */
+async function localizeSkillIcons(): Promise<number> {
+	const dir = resolve(outDir, 'skills');
+	const files = (await readdir(dir)).filter((f) => f.endsWith('.json'));
+	const data = await Promise.all(files.map(async (f) => JSON.parse(await readFile(resolve(dir, f), 'utf8')) as CharacterSkills));
+	const map = await localizeIcons('skills', data.flatMap((d) => d.skills.map((s) => s.icon ?? '')));
+	await Promise.all(
+		files.map((f, i) => {
+			applyIconMap(data[i].skills, map);
+			return writeFile(resolve(dir, f), JSON.stringify(data[i]) + '\n');
+		})
+	);
+	return map.size;
+}
+
 // ---------- weapons ----------
 
 async function syncWeapons(): Promise<{ weapons: GameWeapon[]; idOk: boolean }> {
@@ -497,6 +545,8 @@ async function main() {
 	const { chars, idOk: charIdOk, skillFiles } = await syncCharacters();
 	console.log('-> ikon karakter');
 	const characterIcons = await localizeCharacterIcons(chars);
+	console.log('-> ikon skill');
+	const skillIcons = await localizeSkillIcons();
 	console.log('-> senjata');
 	const { weapons, idOk: weaponIdOk } = await syncWeapons();
 	console.log('-> sonata echo');
@@ -506,6 +556,13 @@ async function main() {
 
 	await writeJson('characters.json', chars);
 	await applyWeaponI18nFromFile(weapons);
+	console.log('-> ikon senjata, sonata, echo');
+	const weaponIcons = await localizeIcons('weapons', weapons.map((w) => w.icon));
+	applyIconMap(weapons, weaponIcons);
+	const sonataIcons = await localizeIcons('sonata', sets.map((s) => s.icon));
+	applyIconMap(sets, sonataIcons);
+	const echoIcons = await localizeIcons('echoes', echoes.map((e) => e.icon));
+	applyIconMap(echoes, echoIcons);
 	await writeJson('weapons.json', weapons);
 	await writeJson('sonata-sets.json', sets);
 	await writeJson('echoes.json', echoes);
@@ -517,6 +574,10 @@ async function main() {
 		characterIds: chars.reduce((n, c) => n + c.ids.length, 0),
 		skillFiles,
 		characterIcons,
+		skillIcons,
+		weaponIcons: weaponIcons.size,
+		sonataIcons: sonataIcons.size,
+		echoIcons: echoIcons.size,
 		weapons: weapons.length,
 		sonataSets: sets.length,
 		echoes: echoes.length,

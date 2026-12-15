@@ -7,7 +7,7 @@
 	"trailingSlash": true,
 	"headers": [
 		{
-			"source": "/img/characters/(.*)",
+			"source": "/img/(characters|weapons|skills|sonata|echoes)/(.*)",
 			"headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
 		}
 	]
