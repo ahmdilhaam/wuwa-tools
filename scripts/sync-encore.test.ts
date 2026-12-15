@@ -258,10 +258,11 @@ describe('templat angka (i18n)', () => {
 		expect(applyWeaponI18n([mk()], {}).missing).toEqual(['Up by {0}%.']);
 	});
 
-	it('round-trip tepat untuk semua deskripsi skill dan sequence di 60 file karakter', () => {
+	it('round-trip tepat untuk semua deskripsi skill dan sequence di semua file karakter', () => {
 		const dir = resolve(__dirname, '../src/lib/data/game/skills');
 		const files = readdirSync(dir).filter((f) => f.endsWith('.json'));
-		expect(files).toHaveLength(60);
+		const chars = JSON.parse(readFileSync(resolve(dir, '../characters.json'), 'utf8')) as { slug: string }[];
+		expect(files.map((f) => f.slice(0, -5)).sort()).toEqual(chars.map((c) => c.slug).sort());
 		let n = 0;
 		for (const f of files) {
 			const j = JSON.parse(readFileSync(resolve(dir, f), 'utf8'));

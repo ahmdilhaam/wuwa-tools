@@ -70,7 +70,7 @@ Skill picker fills `mvPct`, `damageType`, `scalingType` and remembers `pickedMv`
 ## Code splitting
 
 - 60 skill JSON files: lazy per character (`skillLoader.ts`, character page glob).
-- `weapons.json` (124): lazy via `weaponStore.svelte.ts`, started after mount.
+- `weapons.json` (125): lazy via `weaponStore.svelte.ts`, started after mount.
 
 ## Not applicable (VERIFIED absent)
 

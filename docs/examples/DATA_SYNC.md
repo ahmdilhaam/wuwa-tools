@@ -18,7 +18,7 @@ There is no database; "migration" = regenerating committed JSON. Full table in r
 ## Pitfalls
 
 - Never hand-edit generated JSON; edits are overwritten on next sync.
-- Home page counts for weapons/sonata sets are hardcoded in `routes/[[lang=lang]]/+page.svelte` (`count: 37`, `count: 124`): update when counts change.
+- Home page counts for weapons/sonata sets are hardcoded in `routes/[[lang=lang]]/+page.svelte` (`count: 37`, `count: 125`): update when counts change.
 - Enemy default `mourning-aix` and tests depending on enemy names can break if upstream renames.
-- Only `src/lib/data/game/meta.json` records when the last sync happened (2026-10-27 at audit time).
+- Only `src/lib/data/game/meta.json` records when the last sync happened (2026-12-15 at last sync).
 - Weapon passive parsing is heuristic (`parseWeaponEffects`, `triggered` flag): spot-check new weapons in the calculator.

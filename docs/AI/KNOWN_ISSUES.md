@@ -5,7 +5,7 @@ All items VERIFIED by reading code or running commands on 2026-12-15 unless note
 | # | Issue | Evidence | Impact |
 |---|---|---|---|
 | 1 | RESOLVED 2026-12-15: weapon, skill, sonata-set and echo icons are now self-hosted as WebP (`static/img/{weapons,skills,sonata,echoes}`) | `sync-encore.ts` `localizeIcons` | Repo grows by ~2.9 MB of binaries |
-| 2 | Hardcoded counts on home page (`count: 37`, `count: 124`) | `routes/[[lang=lang]]/+page.svelte:35-36` | Drift after sync (`meta.json` has real counts) |
+| 2 | Hardcoded counts on home page (`count: 37`, `count: 125`) | `routes/[[lang=lang]]/+page.svelte:35-36` | Drift after sync (`meta.json` has real counts) |
 | 3 | `echo-sets.ts` hand data has its own `bonuses` and `verified` fields, but `echo-sets/+page.svelte` renders bonuses from `sonata-sets.json` and only uses `abbrev`, `note`, `forCharacter` from hand data; `echoSetGroups` has no other reference | page lines 31-40, grep | Possibly dead data. Confirm before deleting |
 | 4 | Mixed import styles: relative extensionless (`./damage`) in `calc/` vs `#lib/...ts` | grep | Cosmetic; prefer `#lib` for new code |
 | 5 | No linter, formatter, coverage, component or e2e tests. CI exists (`.github/workflows/ci.yml`: test, check, build; first run on GitHub UNVERIFIED) | repo root | Style enforced only by convention |
@@ -18,4 +18,5 @@ All items VERIFIED by reading code or running commands on 2026-12-15 unless note
 | 12 | `hreflang` URLs relative, no sitemap, no per-page meta description | `+layout.svelte`, ROADMAP 8 | SEO |
 | 13 | Fresh worktree has no `node_modules`; `bun run test` fails until `bun install` | observed | Setup step |
 | 14 | Calculator models one hit; no rotation/hit-count support | `skills.ts` comment, ROADMAP 2 | Feature gap |
-| 15 | Upstream data is newer than the committed data: a sync on 2026-12-15 returned new character Lily, new weapon Lullaby, a changed passive on Unspoken Rue and changed text in 6 skills (Camellya, Carlotta, Changli, Hsin, Suoming, Xiangli Yao). Only the icon change was kept; the new patch data was deliberately not committed. Lily has 16 untranslated skill templates, Hsin has 1 stale overlay key | diff of sync output vs HEAD | Next `bun run sync` will bring those in together with translations |
+| 15 | RESOLVED 2026-12-15: the patch data (new character Lily, new weapon Lullaby, reworded Unspoken Rue passive, changed text in 6 skills) was synced and translated; `i18n:apply` reports 0 missing | `bun run sync`, `bun run i18n:apply` | none |
+| 16 | Lily (id 1512) has no entry in `reference/wuwa-core/references/characters/*.md`, so `data/characters.json` has 60 entries for 61 game characters | `bun scripts/convert-characters.ts` output (60 characters) | Her page has no build advice (`build: null` in `merged.ts`); skills and calculator work. Add the reference entry, then run `bun scripts/convert-characters.ts` |

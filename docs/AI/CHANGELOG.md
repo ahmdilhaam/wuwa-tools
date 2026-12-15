@@ -9,6 +9,14 @@ Development-process log for agents. Product history is in `git log`; there is no
 - Baseline recorded: 96 tests pass, `svelte-check` 0 errors / 0 warnings (254 files), build 134 pages.
 - `bun install` was run in this worktree (creates untracked-but-ignored `node_modules`); `bun run build` created ignored `build/` and `.svelte-kit/`.
 
+## 2026-12-15 (third change set: patch data sync)
+
+- Ran `bun run sync`: new character Lily, new weapon Lullaby, reworded Unspoken Rue passive, changed text in Camellya, Carlotta, Changli, Hsin, Suoming, Xiangli Yao skills. Counts now 61 characters, 125 weapons, 440 skill icons.
+- Translations: added 16 Lily skill templates (`skills/lily.id.json`), 7 weapon passive templates, re-keyed 1 Hsin template (upstream fixed a typo), removed 4 stale weapon overlay keys. `i18n:apply` reports 0 missing.
+- Home page weapon count 124 -> 125.
+- `scripts/sync-encore.test.ts`: the skill round-trip test now compares skill files against `characters.json` slugs instead of a hardcoded 60.
+- Lily has no build advice (KNOWN_ISSUES item 16). Verified: 96 tests pass, `svelte-check` 0/0, build 136 pages.
+
 ## 2026-12-15 (second change set)
 
 - `scripts/sync-encore.ts`: new `localizeIcons`, `applyIconMap`, `localizeSkillIcons`; weapon, skill, sonata-set and echo icons are downloaded, resized to 96 px WebP (q75) with content-hashed names under `static/img/{weapons,skills,sonata,echoes}/`; JSON `icon` fields now hold `/img/...` paths; stale files are deleted per folder. `meta.json` counts gained `skillIcons`, `weaponIcons`, `sonataIcons`, `echoIcons`.

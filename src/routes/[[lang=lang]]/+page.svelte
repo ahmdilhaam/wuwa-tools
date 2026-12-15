@@ -33,7 +33,7 @@
 
 	const library = $derived([
 		{ href: '/echo-sets/', title: t('layout.nav.echoSets'), text: t('home.library.echoSets', { count: 37 }) },
-		{ href: '/weapons/', title: t('layout.nav.weapons'), text: t('home.library.weapons', { count: 124 }) },
+		{ href: '/weapons/', title: t('layout.nav.weapons'), text: t('home.library.weapons', { count: 125 }) },
 		{ href: '/mechanics/', title: t('layout.nav.mechanics'), text: t('home.library.mechanics') }
 	]);
 </script>
