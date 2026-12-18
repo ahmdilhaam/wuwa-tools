@@ -1,0 +1,7 @@
+{
+	"$schema": "https://unpkg.com/knip@6/schema.json",
+	"entry": ["scripts/*.{ts,mjs}", "src/params.ts"],
+	"project": ["src/**/*.{ts,js,svelte}", "scripts/**/*.{ts,mjs}"],
+	"ignore": ["src/lib/data/game/**"],
+	"ignoreDependencies": ["@testing-library/svelte"]
+}

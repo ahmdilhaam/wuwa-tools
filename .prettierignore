@@ -1,0 +1,14 @@
+node_modules
+build
+.svelte-kit
+.cache
+.vercel
+bun.lock
+package-lock.json
+playwright-report
+test-results
+reference
+static
+src/lib/data/game
+src/lib/data/characters.json
+src/lib/data/i18n

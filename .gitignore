@@ -24,3 +24,7 @@ vite.config.ts.timestamp-*
 
 # Cache sinkronisasi encore
 .cache/
+
+# Playwright
+/test-results
+/playwright-report
