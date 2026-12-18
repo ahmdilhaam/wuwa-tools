@@ -2,6 +2,13 @@
 
 Development-process log for agents. Product history is in `git log`; there is no release changelog in the repo (so this file does not duplicate one).
 
+## 2026-12-17
+
+- Added husky (`.husky/pre-commit`: `bunx lint-staged`, `bun run check`), lint-staged, ESLint (`eslint.config.js`), Prettier (`.prettierrc`, `.prettierignore`), knip (`knip.json`), jsdom + jest-dom Vitest setup (`vitest-setup.ts`, `vite.config.ts` `test` block), Playwright (`playwright.config.ts`, `e2e/`), `scripts/optimize-images.mjs` (`images`, `prebuild`). New scripts: `lint`, `format`, `knip`, `test:unit`, `test:e2e`, `images`.
+- knip cleanup: un-exported internal-only symbols (`baseDamage`, `enemyBaseDef`, `groupWeights`, `conditionalWeightCap`, `gradeThresholds`, `idealPoints`, `emptyContribution`, `scopeLabel`, `escapeHtml`, `stripLocale`, types `ScoredSubstat`, `EnemyElement`, `EffectKind`); deleted `getCharacter`, `echoSetGroups`, `LOCALES`, `parseMultiplier` alias, `src/lib/index.ts` and the `#lib` import alias (`#lib/*` kept).
+- CI: installs Chromium and runs `test:e2e`.
+- Verified: 96 unit tests, 18 e2e tests, `svelte-check` 0/0, `knip` clean. `bun run lint` initially failed on pre-existing code; fixed 2026-12-18 (one-time Prettier format of the repo, 2 ESLint rules relaxed, 3 documented inline disables); lint, 96 unit, 18 e2e, check, knip all pass.
+
 ## 2026-12-15
 
 - Added `AGENTS.md`, `CLAUDE.md`, `docs/**`, `.agents/skills/**`; added a documentation section to `README.md`.
