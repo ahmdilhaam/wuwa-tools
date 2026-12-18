@@ -19,12 +19,7 @@
 		<path d="M0,0 v30 h60 v-30 z" fill="#012169" />
 		<path d="M0,0 L60,30 M60,0 L0,30" stroke="#ffffff" stroke-width="6" />
 		<!-- Thin red diagonal is offset: clipped per quadrant via clipPath -t -->
-		<path
-			d="M0,0 L60,30 M60,0 L0,30"
-			clip-path="url(#{uid}-t)"
-			stroke="#c8102e"
-			stroke-width="4"
-		/>
+		<path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#{uid}-t)" stroke="#c8102e" stroke-width="4" />
 		<path d="M30,0 v30 M0,15 h60" stroke="#ffffff" stroke-width="10" />
 		<path d="M30,0 v30 M0,15 h60" stroke="#c8102e" stroke-width="6" />
 	</g>

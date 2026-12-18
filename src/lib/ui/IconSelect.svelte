@@ -33,10 +33,14 @@
 
 	const selected = $derived(options.find((o) => o.value === value) ?? options[0]);
 	const optId = (i: number) => `${uid}-opt-${i}`;
-	const rarityColor = (r?: number) => (r === 5 ? 'var(--gold)' : r === 4 ? 'var(--violet)' : 'var(--border)');
+	const rarityColor = (r?: number) =>
+		r === 5 ? 'var(--gold)' : r === 4 ? 'var(--violet)' : 'var(--border)';
 
 	async function show() {
-		active = Math.max(0, options.findIndex((o) => o.value === value));
+		active = Math.max(
+			0,
+			options.findIndex((o) => o.value === value)
+		);
 		open = true;
 		await tick();
 		reveal();
@@ -146,7 +150,13 @@
 		{onkeydown}
 	>
 		{#if selected?.icon}
-			<img src={selected.icon} alt="" width="32" height="32" style="--c: {rarityColor(selected.rarity)}" />
+			<img
+				src={selected.icon}
+				alt=""
+				width="32"
+				height="32"
+				style="--c: {rarityColor(selected.rarity)}"
+			/>
 		{/if}
 		<span class="text">{selected?.label ?? ''}</span>
 		<svg class="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
@@ -154,7 +164,14 @@
 		</svg>
 	</div>
 	{#if open}
-		<ul bind:this={list} id="{uid}-list" class="list" role="listbox" aria-labelledby={labelledby} tabindex="-1">
+		<ul
+			bind:this={list}
+			id="{uid}-list"
+			class="list"
+			role="listbox"
+			aria-labelledby={labelledby}
+			tabindex="-1"
+		>
 			{#each options as o, i (o.value)}
 				<!-- keyboard is handled by the combobox -->
 				<!-- svelte-ignore a11y_click_events_have_key_events -->
@@ -167,7 +184,14 @@
 					onclick={() => pick(i)}
 				>
 					{#if o.icon}
-						<img src={o.icon} alt="" width="32" height="32" loading="lazy" style="--c: {rarityColor(o.rarity)}" />
+						<img
+							src={o.icon}
+							alt=""
+							width="32"
+							height="32"
+							loading="lazy"
+							style="--c: {rarityColor(o.rarity)}"
+						/>
 					{:else}
 						<span class="blank"></span>
 					{/if}

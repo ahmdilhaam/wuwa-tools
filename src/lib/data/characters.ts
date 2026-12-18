@@ -6,7 +6,13 @@ export const characters = raw as Character[];
 
 export const elementOrder: Element[] = ['aero', 'glacio', 'fusion', 'electro', 'spectro', 'havoc'];
 
-export const weaponTypes: WeaponType[] = ['Sword', 'Broadblade', 'Pistols', 'Gauntlets', 'Rectifier'];
+export const weaponTypes: WeaponType[] = [
+	'Sword',
+	'Broadblade',
+	'Pistols',
+	'Gauntlets',
+	'Rectifier'
+];
 
 export const elementLabels: Record<Element, string> = {
 	aero: 'Aero',
@@ -16,7 +22,3 @@ export const elementLabels: Record<Element, string> = {
 	spectro: 'Spectro',
 	havoc: 'Havoc'
 };
-
-export function getCharacter(slug: string): Character | undefined {
-	return characters.find((c) => c.slug === slug);
-}

@@ -43,12 +43,22 @@
 <div class="filters">
 	<label class="grow">
 		<span class="visually-hidden">{t('library.characters.searchLabel')}</span>
-		<input type="search" placeholder={t('library.characters.searchPlaceholder')} bind:value={query} />
+		<input
+			type="search"
+			placeholder={t('library.characters.searchPlaceholder')}
+			bind:value={query}
+		/>
 	</label>
 	<div class="segmented" role="group" aria-label={t('library.characters.elementFilter')}>
-		<button type="button" aria-pressed={element === null} onclick={() => (element = null)}>{t('library.characters.all')}</button>
+		<button type="button" aria-pressed={element === null} onclick={() => (element = null)}>
+			{t('library.characters.all')}
+		</button>
 		{#each elementOrder as el (el)}
-			<button type="button" aria-pressed={element === el} onclick={() => (element = element === el ? null : el)}>
+			<button
+				type="button"
+				aria-pressed={element === el}
+				onclick={() => (element = element === el ? null : el)}
+			>
 				<ElementChip element={el} />
 			</button>
 		{/each}
@@ -71,7 +81,9 @@
 </div>
 
 <p class="count muted">
-	{t('characters.count', { count: filtered.length })}{#if role !== ''}. {t('library.characters.roleNote')}{/if}
+	{t('characters.count', { count: filtered.length })}{#if role !== ''}. {t(
+			'library.characters.roleNote'
+		)}{/if}
 </p>
 
 <div class="grid">
@@ -79,7 +91,9 @@
 		<a class="tile" href={localize(`/characters/${c.slug}/`)}>
 			<Portrait src={c.icon} name={c.name} element={c.element} rarity={c.rarity} />
 			<span class="name">{c.name}</span>
-			<span class="line"><ElementChip element={c.element} /><span class="weapon muted">{c.weaponType}</span></span>
+			<span class="line">
+				<ElementChip element={c.element} /><span class="weapon muted">{c.weaponType}</span>
+			</span>
 			{#if build}
 				<span class="roles muted">{build.roles.join(' / ')}</span>
 				{#if build.needsUpdate}<span class="badge">{t('library.characters.notFinal')}</span>{/if}

@@ -7,7 +7,14 @@ import {
 	type DamageInput
 } from './damage';
 import { DEFAULT_ENEMY_ID, elements, enemyPresets, filterPresets, presetResFor } from './enemies';
-import { isDamageHit, mapDamageType, mvAt, scalingFieldLabel, scalingOf, sumSkillMv } from './skills';
+import {
+	isDamageHit,
+	mapDamageType,
+	mvAt,
+	scalingFieldLabel,
+	scalingOf,
+	sumSkillMv
+} from './skills';
 import type { GameSkill, SkillHit } from '#lib/data/game/types.ts';
 
 describe('DEF%', () => {
@@ -53,7 +60,14 @@ describe('crit', () => {
 describe('enemy presets', () => {
 	it('6 boss lama: RES 40% hanya untuk elemen sendiri', () => {
 		expect(elements).toHaveLength(6);
-		const legacy = ['feilian-beringal', 'inferno-rider', 'crownless', 'tempest-mephis', 'lampylumen-myriad', 'mourning-aix'];
+		const legacy = [
+			'feilian-beringal',
+			'inferno-rider',
+			'crownless',
+			'tempest-mephis',
+			'lampylumen-myriad',
+			'mourning-aix'
+		];
 		for (const id of legacy) {
 			const p = enemyPresets.find((e) => e.id === id)!;
 			for (const el of elements) expect(p.res[el]).toBe(el === p.element ? 0.4 : 0.1);
@@ -100,7 +114,13 @@ describe('end-to-end', () => {
 	});
 
 	it('amplify, special, flat, shred ikut terhitung', () => {
-		const r = calculateDamage({ ...input, flatDmg: 100, amplify: 0.2, special: 0.1, resShred: 0.1 });
+		const r = calculateDamage({
+			...input,
+			flatDmg: 100,
+			amplify: 0.2,
+			special: 0.1,
+			resShred: 0.1
+		});
 		// Effective RES 0 -> factor 1
 		const expected = (29106 + 100) * 1.3 * 1.2 * 1.1 * (1520 / 3032) * 1;
 		expect(r.nonCritDamage).toBeCloseTo(expected, 4);
@@ -115,7 +135,13 @@ describe('preset musuh dari monsters.json', () => {
 		}
 	});
 	it('id lama tetap berlaku dan default ada', () => {
-		for (const id of ['inferno-rider', 'crownless', 'tempest-mephis', 'lampylumen-myriad', 'mourning-aix']) {
+		for (const id of [
+			'inferno-rider',
+			'crownless',
+			'tempest-mephis',
+			'lampylumen-myriad',
+			'mourning-aix'
+		]) {
 			expect(enemyPresets.some((p) => p.id === id)).toBe(true);
 		}
 		expect(DEFAULT_ENEMY_ID).toBe('mourning-aix');
@@ -139,7 +165,12 @@ describe('skill picker helper', () => {
 		mv: Array.from({ length: 10 }, (_, i) => mv1 * (i + 1))
 	});
 	const skill = {
-		hits: [mk('Damage', 'ATK', 10), mk('Damage', 'ATK', 5.5), mk('Heal', 'ATK', 99), mk('Damage', 'HP', 7)]
+		hits: [
+			mk('Damage', 'ATK', 10),
+			mk('Damage', 'ATK', 5.5),
+			mk('Heal', 'ATK', 99),
+			mk('Damage', 'HP', 7)
+		]
 	} as unknown as GameSkill;
 
 	it('jumlah MV hanya hit Damage berskala ATK', () => {

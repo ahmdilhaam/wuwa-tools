@@ -20,7 +20,10 @@ const skill = (hits: SkillHit[]): GameSkill => ({
 
 describe('sumAllSkillsMv', () => {
 	it('menjumlah MV semua skill pada level yang dipilih', () => {
-		const skills = [skill([hit({}), hit({ id: 2, mv: [5, 7.5] })]), skill([hit({ mv: [1, 2.25] })])];
+		const skills = [
+			skill([hit({}), hit({ id: 2, mv: [5, 7.5] })]),
+			skill([hit({ mv: [1, 2.25] })])
+		];
 		expect(sumAllSkillsMv(skills, 2)).toEqual({ mv: 29.75, stat: 'ATK' });
 	});
 

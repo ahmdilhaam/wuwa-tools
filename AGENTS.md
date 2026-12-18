@@ -11,7 +11,7 @@ WuWa Tools: bilingual (Indonesian default, English under `/en/`) damage calculat
 - SvelteKit 3.0.1 + Svelte 5.57 (runes forced project-wide in `vite.config.ts`), Vite 8, TypeScript 6 (`strict`)
 - `@sveltejs/adapter-static` (all pages prerendered), deployed config for Vercel (`vercel.json`)
 - bun 1.3.x is the package manager and script runner (`bun.lock`); Node 24 also present
-- vitest 5 for tests, `svelte-check` for type checking. No ESLint/Prettier. CI (`.github/workflows/ci.yml`) runs test, check, build on push to main and on PRs.
+- vitest 5 (jsdom) for unit tests, Playwright for e2e (`e2e/`, `bun run test:e2e`), `svelte-check` for types, ESLint + Prettier (`bun run lint`, must stay clean), `knip` (`bun run knip`, must stay clean), husky + lint-staged pre-commit. CI (`.github/workflows/ci.yml`) runs test, check, build, e2e on push to main and on PRs.
 - `sharp` (dev only) resizes character icons during data sync
 
 ## Mandatory conventions
@@ -46,22 +46,22 @@ bun scripts/convert-characters.ts   # reference/wuwa-core markdown -> src/lib/da
 
 ## Documentation index (progressive disclosure: read only what the task needs)
 
-| Need | Read |
-|---|---|
-| First orientation | `README.md`, `docs/AI_CONTEXT.md`, `docs/ARCHITECTURE.md`, `docs/DEVELOPMENT_GUIDE.md` |
-| Where things are | `docs/PROJECT_STRUCTURE.md` |
-| Formula, weapon effects, echo scoring, domain rules | `docs/BUSINESS_LOGIC.md` |
-| Data files, generation pipeline, translation overlays | `docs/DATA_MODEL.md` |
-| Tests | `docs/TESTING.md` |
-| Setup, Kiri, troubleshooting | `docs/ENVIRONMENT.md` |
-| Security notes | `docs/SECURITY.md` |
-| How-to recipes | `docs/examples/` |
-| Why things are the way they are | `docs/DECISIONS/` |
-| Continuing someone else's work | `docs/AI/CURRENT_TASK.md`, `docs/AI/IMPLEMENTATION_PLAN.md` |
-| Known problems / unanswered questions | `docs/AI/KNOWN_ISSUES.md`, `docs/AI/OPEN_QUESTIONS.md` |
-| Product roadmap | `ROADMAP.md` |
-| Existing dev notes (routing, i18n, data pipeline) | `DEVELOPMENT.md` |
-| Portable skills | `.agents/skills/*/SKILL.md` (not auto-discovered by every harness; load manually if needed) |
+| Need                                                  | Read                                                                                        |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| First orientation                                     | `README.md`, `docs/AI_CONTEXT.md`, `docs/ARCHITECTURE.md`, `docs/DEVELOPMENT_GUIDE.md`      |
+| Where things are                                      | `docs/PROJECT_STRUCTURE.md`                                                                 |
+| Formula, weapon effects, echo scoring, domain rules   | `docs/BUSINESS_LOGIC.md`                                                                    |
+| Data files, generation pipeline, translation overlays | `docs/DATA_MODEL.md`                                                                        |
+| Tests                                                 | `docs/TESTING.md`                                                                           |
+| Setup, Kiri, troubleshooting                          | `docs/ENVIRONMENT.md`                                                                       |
+| Security notes                                        | `docs/SECURITY.md`                                                                          |
+| How-to recipes                                        | `docs/examples/`                                                                            |
+| Why things are the way they are                       | `docs/DECISIONS/`                                                                           |
+| Continuing someone else's work                        | `docs/AI/CURRENT_TASK.md`, `docs/AI/IMPLEMENTATION_PLAN.md`                                 |
+| Known problems / unanswered questions                 | `docs/AI/KNOWN_ISSUES.md`, `docs/AI/OPEN_QUESTIONS.md`                                      |
+| Product roadmap                                       | `ROADMAP.md`                                                                                |
+| Existing dev notes (routing, i18n, data pipeline)     | `DEVELOPMENT.md`                                                                            |
+| Portable skills                                       | `.agents/skills/*/SKILL.md` (not auto-discovered by every harness; load manually if needed) |
 
 Source code wins over docs when they disagree.
 

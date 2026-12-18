@@ -1,7 +1,6 @@
 // Pure functions for syncing encore.moe data (no I/O, so they are easy to test).
 import type { WeaponEffect, WeaponEffectStat } from '../src/lib/data/game/types';
 
-
 const ENTITIES: Record<string, string> = {
 	'&nbsp;': ' ',
 	'&amp;': '&',
@@ -30,9 +29,6 @@ export function parseNumber(input: string | number | null | undefined): number |
 	const m = input.trim().match(/^(-?\d+(?:\.\d+)?)\s*%?$/);
 	return m ? Number(m[1]) : null;
 }
-
-/** Semantic alias for MV: "181%" -> 181. */
-export const parseMultiplier = parseNumber;
 
 /** Basis points -> fraction (1000 = 10% = 0.1). Rounded to avoid floating-point noise. */
 export function basisPointsToFraction(bp: number): number {
@@ -96,7 +92,8 @@ export function hasPlaceholder(s: string): boolean {
  *  is an object keyed by set name; EffectKeys (piece counts) are parallel to EffectDescriptions.
  */
 export function renderedSonataText(
-	fetterDetails: Record<string, { EffectKeys?: number[]; EffectDescriptions?: string[] }> | undefined,
+	fetterDetails:
+		Record<string, { EffectKeys?: number[]; EffectDescriptions?: string[] }> | undefined,
 	setName: string,
 	pieces: number
 ): string | null {
@@ -120,15 +117,18 @@ const DT_IDS: Record<string, string> = {
 	'outro skill': 'outro',
 	'echo skill': 'echo'
 };
-const DT = 'Basic Attack|Heavy Attack|Resonance Skill|Resonance Liberation|Intro Skill|Outro Skill|Echo Skill|Basic|Heavy';
+const DT =
+	'Basic Attack|Heavy Attack|Resonance Skill|Resonance Liberation|Intro Skill|Outro Skill|Echo Skill|Basic|Heavy';
 const EL = 'Glacio|Fusion|Electro|Aero|Spectro|Havoc';
 const SCOPE = `(?:All-Attribute|Attribute|${DT}|${EL})`;
 const SUF = '(?:\\s+DMG(?:\\s+(?:Bonus|Amplification))?|\\s+Bonus)';
 const DMG_PHRASE = `${SCOPE}(?:${SUF}?(?:\\s*,\\s*|\\s+(?:and|or)\\s+)${SCOPE})*${SUF}`;
 const STAT_WORD = '(?:ATK|DEF|Max HP|HP)';
 const STAT_LIST = `${STAT_WORD}(?:(?:\\s*,\\s*|\\s+and\\s+)${STAT_WORD})*`;
-const TAIL_DMG = /^(?:\s+(?:is|are))?(?:\s+(?:increased|amplified|increases?))?(?:\s+by)?(?:\s+an?\s+additional)?\s*$/i;
-const TAIL_STAT = /^(?:\s+of\s+[^,]*?)?(?:\s+(?:is|are))?(?:\s+(?:increased|increases?))?(?:\s+by)?(?:\s+an?\s+additional)?\s*$/i;
+const TAIL_DMG =
+	/^(?:\s+(?:is|are))?(?:\s+(?:increased|amplified|increases?))?(?:\s+by)?(?:\s+an?\s+additional)?\s*$/i;
+const TAIL_STAT =
+	/^(?:\s+of\s+[^,]*?)?(?:\s+(?:is|are))?(?:\s+(?:increased|increases?))?(?:\s+by)?(?:\s+an?\s+additional)?\s*$/i;
 // "Crit. " is masked to "Crit\u0001 " so its period is not treated as a sentence end
 const CRIT = 'Crit\\u0001? (Rate|DMG)';
 
@@ -149,9 +149,13 @@ function scopesOf(phrase: string): EffectScope[] {
 	return out;
 }
 
-const statWordToEffect = (w: string): WeaponEffectStat => (w === 'ATK' ? 'atkPct' : w === 'DEF' ? 'defPct' : 'hpPct');
+const statWordToEffect = (w: string): WeaponEffectStat =>
+	w === 'ATK' ? 'atkPct' : w === 'DEF' ? 'defPct' : 'hpPct';
 const statWords = (list: string) =>
-	[...list.matchAll(new RegExp(STAT_WORD, 'g'))].map((x) => ({ stat: statWordToEffect(x[0]), scope: null as EffectScope }));
+	[...list.matchAll(new RegExp(STAT_WORD, 'g'))].map((x) => ({
+		stat: statWordToEffect(x[0]),
+		scope: null as EffectScope
+	}));
 
 export interface StatHit {
 	stat: WeaponEffectStat;
@@ -172,7 +176,9 @@ export function classifyEffectStat(before: string, after: string): StatHit[] | n
 	// 1. Keyword right after the number ("24% Basic Attack DMG Bonus", "10% Fusion RES", "of the target's DEF")
 	let m: RegExpMatchArray | null;
 	if (/ignor/i.test(before) && /^(?:of\s+)?(?:the\s+)?(?:target'?s\s+)?DEF\b/.test(A)) {
-		const sm = before.match(new RegExp(`(${DMG_PHRASE})\\s+(?:dealt\\s+)?(?:to\\s+)?ignores?\\s*$`));
+		const sm = before.match(
+			new RegExp(`(${DMG_PHRASE})\\s+(?:dealt\\s+)?(?:to\\s+)?ignores?\\s*$`)
+		);
 		return [{ stat: 'defIgnore', scope: sm ? (scopesOf(sm[1])[0] ?? null) : null }];
 	}
 	if ((m = A.match(new RegExp(`^(?:of\\s+)?(?:the\\s+)?(?:target'?s\\s+)?(${EL})\\s+RES\\b`)))) {
@@ -188,22 +194,35 @@ export function classifyEffectStat(before: string, after: string): StatHit[] | n
 	// 2. Keyword right before the number ("increases Heavy Attack DMG Bonus by", "ATK is increased by")
 	if (
 		(m = before.match(
-			new RegExp(`${CRIT}((?:\\s+of\\s+[^,]*?)?)(?:\\s+(?:is|are))?(?:\\s+(?:increased|increases?))?(?:\\s+by)?\\s*$`, 'i')
+			new RegExp(
+				`${CRIT}((?:\\s+of\\s+[^,]*?)?)(?:\\s+(?:is|are))?(?:\\s+(?:increased|increases?))?(?:\\s+by)?\\s*$`,
+				'i'
+			)
 		))
 	) {
 		const sc = m[2] ? scopesOf(m[2])[0] : undefined;
 		return [{ stat: m[1].toLowerCase() === 'rate' ? 'critRate' : 'critDmg', scope: sc ?? null }];
 	}
 	// "Aero DMG dealt by nearby Resonators on the field is Amplified by"
-	if ((m = before.match(new RegExp(`(${DMG_PHRASE})\\s+dealt\\s+by\\s+[^,.]*?\\s+(?:is\\s+)?(Amplified|increased)\\s+by\\s*$`)))) {
+	if (
+		(m = before.match(
+			new RegExp(
+				`(${DMG_PHRASE})\\s+dealt\\s+by\\s+[^,.]*?\\s+(?:is\\s+)?(Amplified|increased)\\s+by\\s*$`
+			)
+		))
+	) {
 		return dmgHits(m[1], m[2]);
 	}
-	if (/\ball\s+DMG\b[^,.]*?\s+(?:is\s+)?(?:increased\s+)?by\s*$/i.test(before)) return [{ stat: 'dmgBonus', scope: 'all' }];
-	if (/DMG taken by [^,.]*?Amplified\s+by\s*$/i.test(before)) return [{ stat: 'amplify', scope: 'all' }];
+	if (/\ball\s+DMG\b[^,.]*?\s+(?:is\s+)?(?:increased\s+)?by\s*$/i.test(before))
+		return [{ stat: 'dmgBonus', scope: 'all' }];
+	if (/DMG taken by [^,.]*?Amplified\s+by\s*$/i.test(before))
+		return [{ stat: 'amplify', scope: 'all' }];
 	if ((m = before.match(new RegExp(`(${EL})\\s+RES\\s+by\\s*$`)))) {
 		return [{ stat: 'resShred', scope: m[1].toLowerCase() as EffectScope }];
 	}
-	if (/Energy Regen(?:\s+(?:is|are))?(?:\s+(?:increased|increases?))?(?:\s+by)?\s*$/i.test(before)) {
+	if (
+		/Energy Regen(?:\s+(?:is|are))?(?:\s+(?:increased|increases?))?(?:\s+by)?\s*$/i.test(before)
+	) {
 		return [{ stat: 'energyRegen', scope: null }];
 	}
 	let last: RegExpMatchArray | undefined;
@@ -218,7 +237,8 @@ export function classifyEffectStat(before: string, after: string): StatHit[] | n
 	return null;
 }
 
-const TEAM_RE = /\b(?:in the team|nearby|party members|incoming resonator|all resonators|other resonators)\b/i;
+const TEAM_RE =
+	/\b(?:in the team|nearby|party members|incoming resonator|all resonators|other resonators)\b/i;
 const TRIGGER_RE =
 	/\b(?:when|whenever|after|upon|while|within|during|if|every|each|stack\w*|casting|cast|dealing|deals?|hitting|hits?|inflict\w*|obtain\w*|perform\w*|provid\w*|appl\w*|consum\w*|switch\w*|lasting|lasts?|reach\w*|at max)\b|\bfor\s+(?:⟦\d+⟧|\d)/i;
 
@@ -264,7 +284,8 @@ export function parseWeaponEffects(desc: string, params: ParamArray[] = []): Wea
 		.map((s) => s.trim())
 		.filter(Boolean);
 
-	const display = (s: string) => s.replace(/⟦(\d+)⟧/g, (_, k) => tokens[Number(k)].first).replace(/\u0001/g, '.');
+	const display = (s: string) =>
+		s.replace(/⟦(\d+)⟧/g, (_, k) => tokens[Number(k)].first).replace(/\u0001/g, '.'); // eslint-disable-line no-control-regex -- \u0001 is our own placeholder
 	const stackOf = (s: string): number | null => {
 		const m = s.match(/up to\s*(⟦\d+⟧|\d+)\s*(?:stack|time)/i);
 		if (!m) return null;
@@ -285,13 +306,17 @@ export function parseWeaponEffects(desc: string, params: ParamArray[] = []): Wea
 			if (!tok.pct) return;
 			const start = mk.index ?? 0;
 			const end = start + mk[0].length;
-			const before = s.slice(idx > 0 ? (markers[idx - 1].index ?? 0) + markers[idx - 1][0].length : 0, start);
+			const before = s.slice(
+				idx > 0 ? (markers[idx - 1].index ?? 0) + markers[idx - 1][0].length : 0,
+				start
+			);
 			const after = s.slice(end, idx + 1 < markers.length ? markers[idx + 1].index : undefined);
 			if (/(?:above|below|under|at least|capped at)\s*$/i.test(before)) return;
 			if (/up to\s*$/i.test(before)) {
 				// "…, up to 24%" = total cap; turn it into the stack count of the previous effect
 				const base = mine[mine.length - 1];
-				if (base && base.values[0] > 0) base.maxStacks = Math.round(tok.nums[0] / base.values[0]) || null;
+				if (base && base.values[0] > 0)
+					base.maxStacks = Math.round(tok.nums[0] / base.values[0]) || null;
 				return;
 			}
 			const hits = classifyEffectStat(before, after);
@@ -357,7 +382,10 @@ export function placeholderMultiset(template: string): string[] {
  */
 export function cleanGameTags(s: string): string {
 	return s
-		.replace(/(\d+(?:\.\d+)?) \{Cus:Sap,S=(.+?) P=(.+?) SapTag=\w*\}/g, (_, n, one, many) => `${n} ${n === '1' ? one : many}`)
+		.replace(
+			/(\d+(?:\.\d+)?) \{Cus:Sap,S=(.+?) P=(.+?) SapTag=\w*\}/g,
+			(_, n, one, many) => `${n} ${n === '1' ? one : many}`
+		)
 		.replace(/\{Cus:Sap,S=(.+?) P=(.+?) SapTag=\w*\}/g, '$2')
 		.replace(/\{Cus:Ipt,Touch=.+? PC=(.+?) Gamepad=.+?\}/g, '$1');
 }
@@ -391,7 +419,10 @@ export function collectWeaponTemplates(weapons: WeaponI18nWeapon[]): string[] {
 
 /** All English weapon texts in a fixed order: r1..r5, then the effect sentences per weapon. */
 function weaponTexts(weapons: WeaponI18nWeapon[]): string[] {
-	return weapons.flatMap((w) => [...RANKS.map((k) => w.passive[k].en), ...w.passive.effects.map((e) => e.sentence)]);
+	return weapons.flatMap((w) => [
+		...RANKS.map((k) => w.passive[k].en),
+		...w.passive.effects.map((e) => e.sentence)
+	]);
 }
 
 export interface OverlayResult {
@@ -431,14 +462,19 @@ export function applyOverlay(texts: string[], overlay: Record<string, string>): 
 		// Indonesian text uses a decimal comma (12,8%), matching the number format in the calculator.
 		return fromNumberTemplate(tr, nums.map(toIdDecimal));
 	});
-	const stale = Object.keys(overlay).filter((k) => !used.has(k)).sort();
+	const stale = Object.keys(overlay)
+		.filter((k) => !used.has(k))
+		.sort();
 	return { translated, missing: [...missing].sort(), invalid, stale };
 }
 
 export type ApplyWeaponI18nResult = Omit<OverlayResult, 'translated'>;
 
 /** Apply the overlay: fill passive.rN.id and effects[i].sentenceId (mutates in place). Without a translation -> id = en. */
-export function applyWeaponI18n(weapons: WeaponI18nWeapon[], overlay: Record<string, string>): ApplyWeaponI18nResult {
+export function applyWeaponI18n(
+	weapons: WeaponI18nWeapon[],
+	overlay: Record<string, string>
+): ApplyWeaponI18nResult {
 	const { translated, ...rest } = applyOverlay(weaponTexts(weapons), overlay);
 	let i = 0;
 	for (const w of weapons) {
@@ -458,7 +494,10 @@ export interface SkillI18nFile {
 
 /** All English skill texts, then sequence texts, in file order. */
 export function skillTexts(file: SkillI18nFile): string[] {
-	return [...file.skills.map((s) => s.description.en), ...file.sequences.map((s) => s.description.en)];
+	return [
+		...file.skills.map((s) => s.description.en),
+		...file.sequences.map((s) => s.description.en)
+	];
 }
 
 /** Unique source templates (in file order) for one character. */
@@ -467,7 +506,10 @@ export function collectSkillTemplates(file: SkillI18nFile): string[] {
 }
 
 /** Fill skill + sequence description.id from the overlay (mutates in place). */
-export function applySkillI18n(file: SkillI18nFile, overlay: Record<string, string>): ApplyWeaponI18nResult {
+export function applySkillI18n(
+	file: SkillI18nFile,
+	overlay: Record<string, string>
+): ApplyWeaponI18nResult {
 	const { translated, ...rest } = applyOverlay(skillTexts(file), overlay);
 	let i = 0;
 	for (const s of file.skills) s.description.id = translated[i++];

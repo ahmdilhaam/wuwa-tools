@@ -6,7 +6,6 @@ import type { Dict } from './id.ts';
 import { DEFAULT_LOCALE, type Locale } from './types.ts';
 
 export type { Locale } from './types.ts';
-export { LOCALES } from './types.ts';
 
 const dicts: Record<Locale, Dict> = { id, en };
 
@@ -29,13 +28,15 @@ export function t(key: DictKey, params?: Params): string {
 	for (const part of key.split('.')) value = (value as Record<string, unknown>)[part];
 	const text = typeof value === 'string' ? value : key;
 	if (!params) return text;
-	return text.replace(/\{(\w+)\}/g, (m, name: string) => (name in params ? String(params[name]) : m));
+	return text.replace(/\{(\w+)\}/g, (m, name: string) =>
+		name in params ? String(params[name]) : m
+	);
 }
 
 const EN_PREFIX = /^\/en(?=\/|$)/;
 
 /** Path without the language prefix. */
-export function stripLocale(path: string): string {
+function stripLocale(path: string): string {
 	return path.replace(EN_PREFIX, '') || '/';
 }
 

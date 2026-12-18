@@ -1,10 +1,5 @@
 <script lang="ts">
-	import {
-		mechanicBlocks,
-		forteRows,
-		forteTableNote,
-		statTargets
-	} from '#lib/data/mechanics.ts';
+	import { mechanicBlocks, forteRows, forteTableNote, statTargets } from '#lib/data/mechanics.ts';
 	import {
 		substatRows,
 		substatProbabilityNotes,
@@ -35,7 +30,13 @@
 	<p class="muted">{t('library.mechanics.forteIntro')}</p>
 	<div class="table-wrap">
 		<table>
-			<thead><tr><th>{t('library.mechanics.skillShare')}</th><th>{t('library.mechanics.forteRecommended')}</th></tr></thead>
+			<thead>
+				<tr>
+					<th>{t('library.mechanics.skillShare')}</th><th>
+						{t('library.mechanics.forteRecommended')}
+					</th>
+				</tr>
+			</thead>
 			<tbody>
 				{#each forteRows as r (r.skillShare)}
 					<tr><td>{r.skillShare}</td><td>{gameText(r.recommendation)}</td></tr>
@@ -50,7 +51,9 @@
 	<h2>{t('library.mechanics.targetsHeading')}</h2>
 	<div class="table-wrap">
 		<table>
-			<thead><tr><th>{t('library.mechanics.stat')}</th><th>{t('library.mechanics.typicalGoal')}</th></tr></thead>
+			<thead>
+				<tr><th>{t('library.mechanics.stat')}</th><th>{t('library.mechanics.typicalGoal')}</th></tr>
+			</thead>
 			<tbody>
 				{#each statTargets as r (r.stat)}
 					<tr><td>{r.stat}</td><td>{gameText(r.goal)}</td></tr>
@@ -91,13 +94,17 @@
 
 <section class="sec">
 	<h2>{t('library.mechanics.probabilityHeading')}</h2>
-	<ul>{#each substatProbabilityNotes as n (n.en)}<li>{gameText(n)}</li>{/each}</ul>
+	<ul>
+		{#each substatProbabilityNotes as n (n.en)}<li>{gameText(n)}</li>{/each}
+	</ul>
 </section>
 
 <section class="sec">
 	<h2>{t('library.mechanics.practicalHeading')}</h2>
 	<p>{t('library.mechanics.practicalIntro')}</p>
-	<ul>{#each substatPracticalNotes as n (n.en)}<li>{gameText(n)}</li>{/each}</ul>
+	<ul>
+		{#each substatPracticalNotes as n (n.en)}<li>{gameText(n)}</li>{/each}
+	</ul>
 </section>
 
 <style>

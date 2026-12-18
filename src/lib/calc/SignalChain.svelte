@@ -8,7 +8,9 @@
 
 	const CAP = Math.log(4); // full bar = ×4 or ×0.25
 	const nf = { format: (n: number) => formatNumber(n, { maximumFractionDigits: 0 }) };
-	const mf = { format: (n: number) => formatNumber(n, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) };
+	const mf = {
+		format: (n: number) => formatNumber(n, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+	};
 	const pf = { format: (n: number) => formatNumber(n, { maximumFractionDigits: 2 }) };
 
 	const steps = $derived.by(() => {
@@ -32,12 +34,16 @@
 			{
 				label: t('calc.chain.def'),
 				m: r.defFactor,
-				note: wc?.defIgnorePct ? t('calc.chain.defIgnoreFromWeapon', { amount: pct(wc.defIgnorePct) }) : ''
+				note: wc?.defIgnorePct
+					? t('calc.chain.defIgnoreFromWeapon', { amount: pct(wc.defIgnorePct) })
+					: ''
 			},
 			{
 				label: t('calc.chain.res'),
 				m: r.resFactor,
-				note: wc?.resShredPct ? t('calc.chain.resShredFromWeapon', { amount: pct(wc.resShredPct) }) : ''
+				note: wc?.resShredPct
+					? t('calc.chain.resShredFromWeapon', { amount: pct(wc.resShredPct) })
+					: ''
 			},
 			{
 				label: t('calc.chain.crit'),
@@ -66,8 +72,11 @@
 		<li
 			class="step"
 			class:dim={s.neutral}
-			aria-label={t('calc.chain.stepAria', { label: s.label, mult: mf.format(s.m), total: nf.format(s.total) }) +
-				(s.note ? `, ${s.note}` : '')}
+			aria-label={t('calc.chain.stepAria', {
+				label: s.label,
+				mult: mf.format(s.m),
+				total: nf.format(s.total)
+			}) + (s.note ? `, ${s.note}` : '')}
 		>
 			<span class="name">{s.label}</span>
 			<span class="val">×{mf.format(s.m)}</span>
@@ -78,7 +87,10 @@
 			{#if s.note}<span class="sub">{s.note}</span>{/if}
 		</li>
 	{/each}
-	<li class="step final" aria-label={t('calc.chain.averageAria', { value: nf.format(r.avgDamage) })}>
+	<li
+		class="step final"
+		aria-label={t('calc.chain.averageAria', { value: nf.format(r.avgDamage) })}
+	>
 		<span class="name">{t('calc.chain.average')}</span>
 		<span class="val"></span>
 		<span class="track" aria-hidden="true"></span>

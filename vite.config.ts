@@ -1,6 +1,6 @@
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
-import { defineConfig } from 'vite';
+import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
 	plugins: [
@@ -19,5 +19,10 @@ export default defineConfig({
 			// Crawl all static routes, plus the English root so the whole /en/ tree is crawled too.
 			prerender: { entries: ['*', '/en/'] }
 		})
-	]
+	],
+	test: {
+		environment: 'jsdom',
+		setupFiles: ['./vitest-setup.ts'],
+		include: ['src/**/*.{test,spec}.{js,ts}', 'scripts/**/*.{test,spec}.{js,ts}']
+	}
 });

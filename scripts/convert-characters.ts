@@ -196,7 +196,8 @@ mkdirSync(dirname(outFile), { recursive: true });
 writeFileSync(outFile, json + '\n');
 
 console.log(`Total: ${characters.length} karakter -> ${outFile}`);
-for (const el of elements) console.log(`  ${el}: ${characters.filter((c) => c.element === el).length}`);
+for (const el of elements)
+	console.log(`  ${el}: ${characters.filter((c) => c.element === el).length}`);
 console.log('\nKarakter dengan field inti kosong:');
 let gaps = 0;
 for (const c of characters) {

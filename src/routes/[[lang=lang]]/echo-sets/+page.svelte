@@ -18,6 +18,7 @@
 	const notesByKey = new Map(echoSets.map((s) => [key(s.name), s]));
 
 	// Echoes per set. One name can have several ids (variants); show it only once.
+	// eslint-disable-next-line svelte/prefer-svelte-reactivity -- built once at setup, never mutated afterwards
 	const echoesBySet = new Map<number, { name: string; icon: string }[]>();
 	for (const e of echoData as GameEcho[]) {
 		for (const id of e.setIds) {
@@ -37,7 +38,9 @@
 			note: hand?.note,
 			forCharacter: hand?.forCharacter,
 			// Sorted by piece count; 3pc sets have no 2pc/5pc bonus.
-			bonuses: [...s.bonuses].sort((a, b) => a.pieces - b.pieces).map((b) => ({ pieces: b.pieces, text: b.text.en })),
+			bonuses: [...s.bonuses]
+				.sort((a, b) => a.pieces - b.pieces)
+				.map((b) => ({ pieces: b.pieces, text: b.text.en })),
 			echoes: echoesBySet.get(s.id) ?? []
 		};
 	});
@@ -101,7 +104,13 @@
 							<ul>
 								{#each r.echoes as e (e.name)}
 									<li class:hit={echoHit(e.name)}>
-										{#if e.icon}<img src={e.icon} alt="" loading="lazy" width="24" height="24" />{/if}
+										{#if e.icon}<img
+												src={e.icon}
+												alt=""
+												loading="lazy"
+												width="24"
+												height="24"
+											/>{/if}
 										<span>{e.name}</span>
 									</li>
 								{/each}

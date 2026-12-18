@@ -25,7 +25,10 @@ export function mapDamageType(sourceType: string): string | null {
 
 /** A hit counts as damage when its kind is Damage and it scales with ATK/HP/DEF. */
 export function isDamageHit(hit: SkillHit): boolean {
-	return hit.kind === 'Damage' && (hit.scaling === 'ATK' || hit.scaling === 'HP' || hit.scaling === 'DEF');
+	return (
+		hit.kind === 'Damage' &&
+		(hit.scaling === 'ATK' || hit.scaling === 'HP' || hit.scaling === 'DEF')
+	);
 }
 
 export function scalingOf(hit: SkillHit): ScalingStat {
@@ -63,7 +66,10 @@ export function sumSkillMv(skill: GameSkill, level: number, stat: ScalingStat = 
  * Sum of MV across all of a character's skills, using the scaling stat with the largest total.
  * A rough estimate: each skill has a different DMG type, while the calculator uses only one.
  */
-export function sumAllSkillsMv(skills: GameSkill[], level: number): { mv: number; stat: ScalingStat } {
+export function sumAllSkillsMv(
+	skills: GameSkill[],
+	level: number
+): { mv: number; stat: ScalingStat } {
 	const stats = Object.keys(scalingLabels) as ScalingStat[];
 	const totals = stats.map((stat) => skills.reduce((s, sk) => s + sumSkillMv(sk, level, stat), 0));
 	const best = totals.indexOf(Math.max(...totals));

@@ -22,7 +22,9 @@ describe('encodeShare', () => {
 	});
 
 	it('kolom angka berisi string dinormalkan, sama dengan bawaan tidak ditulis', () => {
-		expect(encodeBuild(build({ scalingStat: '2400', critRatePct: '75.5' }))).toEqual([['cr', '75.5']]);
+		expect(encodeBuild(build({ scalingStat: '2400', critRatePct: '75.5' }))).toEqual([
+			['cr', '75.5']
+		]);
 	});
 
 	it('kolom yang dikosongkan ditulis sebagai nilai kosong', () => {

@@ -27,7 +27,8 @@ export const library_id = {
 		back: 'Semua resonator',
 		source: 'Sumber: {source}',
 		subnavLabel: 'Bagian halaman',
-		noBuildNotice: 'Belum ada data build untuk resonator ini. Data skill dan sequence di bawah berasal dari game.',
+		noBuildNotice:
+			'Belum ada data build untuk resonator ini. Data skill dan sequence di bawah berasal dari game.',
 		notFinalNotice:
 			'Saran build ini belum final. Tim terbaik resonator ini kemungkinan belum dirilis, jadi rekomendasi bisa berubah setelah karakter atau patch baru keluar.',
 		gameTextEnglish: 'Teks dari game (bahasa Inggris)',
@@ -60,7 +61,8 @@ export const library_id = {
 	},
 	echoSets: {
 		title: 'Echo set',
-		intro: '{count} set Sonata. Teks bonus dari game (bahasa Inggris); singkatan dan catatan ditulis tangan.',
+		intro:
+			'{count} set Sonata. Teks bonus dari game (bahasa Inggris); singkatan dan catatan ditulis tangan.',
 		searchLabel: 'Cari set',
 		searchPlaceholder: 'Cari set, singkatan, atau echo',
 		echoCount: '{count} echo',

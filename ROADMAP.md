@@ -13,6 +13,7 @@ Status legend: ☐ not started · ◐ in progress · ☑ done
 **Exists:** the whole calculator input is one `BuildState` object (`src/lib/calc/build.ts`); compare mode holds two of them.
 
 **Approach:**
+
 - Serialize only fields that differ from `defaultBuild()` into a compact query string (short keys, e.g. `?c=jiyan&s=1&h=1404020001&atk=2400`), or base64url JSON for compare mode (`?a=…&b=…`).
 - Read it on mount (prerendered pages can't read `url.search` during prerender — see `enableLocationSuffix()` in `src/lib/i18n/index.svelte.ts` for the existing pattern).
 - Update the URL with `replaceState` on change (debounced), and a "Copy link" button.
@@ -25,11 +26,13 @@ Status legend: ☐ not started · ◐ in progress · ☑ done
 **Why:** the most common mistake in rotation estimates is counting ability names instead of individual hits (see `reference/wuwa-damage-calculator/SKILL.md`, "Rotation DPS — Critical Rules"). No other tool in this site covers it.
 
 **Exists:**
+
 - Per-hit MV and damage type for 60 characters: `src/lib/data/game/skills/{slug}.json` → `skills[].hits[]`.
 - Single-hit engine: `calculateDamage()` in `src/lib/calc/damage.ts`.
 - Benchmarks to validate against (IWinToLose 2-min DPS table) in the same SKILL.md.
 
 **Approach:**
+
 - New tab or route `/rotation/`: build a sequence of rows `{ hitId, count }` per character (team of 1–3), each row reusing the shared stat/enemy inputs; total damage = Σ count × per-hit damage; DPS = total ÷ rotation duration (user input, seconds).
 - Row picker reuses the skill/hit picker from `BuildInputs.svelte`; show per-row damage and share of total (a sorted bar list fits the existing chart style).
 - Optional: buffs that apply only to part of the rotation (toggle per row).
@@ -43,6 +46,7 @@ Status legend: ☐ not started · ◐ in progress · ☑ done
 **Exists:** character base ATK/HP/DEF at Lv90 (`src/lib/data/game/characters.json` → `base`), weapon ATK Lv90 + secondary (`weapons.json`), substat roll ranges (`src/lib/data/substats.ts`), echo cost configs (43311 / 44111) in `src/lib/data/mechanics.ts`.
 
 **Approach:**
+
 - Optional mode in the calculator: base ATK (character + weapon) × (1 + ATK% from echo main/sub stats + weapon secondary if ATK%) + flat ATK; same for crit, element DMG, ER.
 - Echo main stat values per cost need a data source (not synced yet) — check encore.moe echo/phantom endpoints first; otherwise hand-write a small table.
 - Output feeds the existing fields; manual entry stays the default (Rule 2: stat page values are final).

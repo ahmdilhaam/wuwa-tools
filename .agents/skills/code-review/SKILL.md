@@ -6,12 +6,15 @@ description: Review a change to WuWa Tools against repo conventions, damage-form
 # Code review
 
 ## When to use
+
 Reviewing a diff or PR before merge.
 
 ## Required context
+
 `AGENTS.md` (mandatory conventions), `docs/BUSINESS_LOGIC.md` (if formulas/weapons/scorer touched), `docs/ARCHITECTURE.md` (layer boundaries).
 
 ## Workflow
+
 1. List changed files; flag edits to generated paths (`src/lib/data/game/**`, `characters.json`, `*.source.json`, `static/img/**`) that are not the output of a script run.
 2. Imports: `#lib/...ts`, no `$lib`; `calc/` modules stay free of Svelte imports.
 3. Units: `BuildState` percent vs `DamageInput` fraction; formula order unchanged unless intended (DEF reduction before ignore, additive bonus pool, RES piecewise).
@@ -23,7 +26,9 @@ Reviewing a diff or PR before merge.
 9. Docs: affected `docs/` pages and `docs/AI/CURRENT_TASK.md` updated.
 
 ## Validation
+
 Run `bun run test`, `bun run check`, and `bun run build` for routing/data changes; report what was and was not run.
 
 ## Common mistakes
+
 Approving a data diff without checking `meta.json` counts; missing the English dictionary; overlooking that weapon toggle indices in shared links depend on parser output order.

@@ -14,10 +14,10 @@ bun run build    # static output in build/
 
 ## Updating data
 
-| Data | Source | Command |
-|---|---|---|
+| Data                                                              | Source                                                                | Command                                  |
+| ----------------------------------------------------------------- | --------------------------------------------------------------------- | ---------------------------------------- |
 | Game facts (skills, MVs, weapons, sonata sets, echoes, enemy RES) | [api-v2.encore.moe](https://api-v2.encore.moe) → `src/lib/data/game/` | `bun run sync` (`--no-cache` to refetch) |
-| Build advice (echoes, teams, substat priority) | `reference/wuwa-core/` → `src/lib/data/characters.json` | `bun scripts/convert-characters.ts` |
+| Build advice (echoes, teams, substat priority)                    | `reference/wuwa-core/` → `src/lib/data/characters.json`               | `bun scripts/convert-characters.ts`      |
 
 Generated JSON is committed so the build stays fully static. Raw API responses are cached in `.cache/encore/` (git-ignored).
 
@@ -32,10 +32,10 @@ Indonesian is the default (`/…`); English lives under `/en/…`. All routes si
 
 The API has no Indonesian text, so translations live in overlay files that `bun run sync` never overwrites:
 
-| Text | Overlay |
-|---|---|
-| Weapon passives | `src/lib/data/i18n/weapon-passives.id.json` |
-| Skill & sequence descriptions | `src/lib/data/i18n/skills/<slug>.id.json` |
+| Text                          | Overlay                                     |
+| ----------------------------- | ------------------------------------------- |
+| Weapon passives               | `src/lib/data/i18n/weapon-passives.id.json` |
+| Skill & sequence descriptions | `src/lib/data/i18n/skills/<slug>.id.json`   |
 
 Keys are the English text with numbers replaced by placeholders (`{0}`, `{1}`, …), so one translation covers every refinement or skill level. Style rules and terms that must stay English are in `src/lib/data/i18n/glossary.md`.
 

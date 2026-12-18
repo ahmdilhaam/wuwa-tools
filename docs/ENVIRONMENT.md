@@ -11,16 +11,16 @@ Findings from inspection on 2026-12-15. Anything not observed is `UNVERIFIED`.
 
 ## Host (VERIFIED)
 
-| Item | Value |
-|---|---|
-| OS | Windows 11 (10.0.26300), x64 |
-| WSL | WSL2; single distro `kiri` (state Running, version 2). No other distro listed |
-| Container runtime | **Kiri 0.3.0**, engine reports `Server: Kiri`, Docker Engine API 1.47 (min 1.24), `OS/Arch linux/amd64`, Kernel 6.6.87.2-microsoft-standard-WSL2, storage driver overlayfs, default runtime `kiri` |
-| Kiri CLI | `C:\Users\HYPE-R\AppData\Local\Kiri\bin\kiri.exe` (also provides docker CLI plugins directory) |
-| Docker CLI | 29.9.2, client negotiated down to API 1.47 |
-| Compose | Docker Compose v5.8.0 (plugin in the Kiri bin dir); buildx v0.38.1 |
-| Active Docker context | `kiri` -> `npipe:////./pipe/kiri` ("Kiri (WSL2)") |
-| Other contexts present | `default` (DOCKER_HOST based) and `desktop-linux` ("Docker Desktop", `npipe:////./pipe/dockerDesktopLinuxEngine`) are *listed* but **not active**. The `desktop-linux` entry is a leftover context definition; Docker Desktop is **not used** and must not be installed/started |
+| Item                   | Value                                                                                                                                                                                                                                                                           |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| OS                     | Windows 11 (10.0.26300), x64                                                                                                                                                                                                                                                    |
+| WSL                    | WSL2; single distro `kiri` (state Running, version 2). No other distro listed                                                                                                                                                                                                   |
+| Container runtime      | **Kiri 0.3.0**, engine reports `Server: Kiri`, Docker Engine API 1.47 (min 1.24), `OS/Arch linux/amd64`, Kernel 6.6.87.2-microsoft-standard-WSL2, storage driver overlayfs, default runtime `kiri`                                                                              |
+| Kiri CLI               | `C:\Users\HYPE-R\AppData\Local\Kiri\bin\kiri.exe` (also provides docker CLI plugins directory)                                                                                                                                                                                  |
+| Docker CLI             | 29.9.2, client negotiated down to API 1.47                                                                                                                                                                                                                                      |
+| Compose                | Docker Compose v5.8.0 (plugin in the Kiri bin dir); buildx v0.38.1                                                                                                                                                                                                              |
+| Active Docker context  | `kiri` -> `npipe:////./pipe/kiri` ("Kiri (WSL2)")                                                                                                                                                                                                                               |
+| Other contexts present | `default` (DOCKER_HOST based) and `desktop-linux` ("Docker Desktop", `npipe:////./pipe/dockerDesktopLinuxEngine`) are _listed_ but **not active**. The `desktop-linux` entry is a leftover context definition; Docker Desktop is **not used** and must not be installed/started |
 
 **Docker Desktop is not used.** Do not run `docker context use`, do not reconfigure Kiri/WSL2 without explicit approval.
 
@@ -65,11 +65,11 @@ The repo may be an Orca/git worktree (`.git` is a file pointing at a `worktrees/
 
 ## Troubleshooting
 
-| Symptom | Fix |
-|---|---|
-| `bun: command not found: vitest` | `bun install` |
-| `engine-strict` warnings | `.npmrc` sets `engine-strict=true` but `package.json` has no `engines`; harmless today |
-| Stale preview | restart `vite preview` after rebuild |
-| `bun run sync` network failures | script retries 3x with 30 s timeout, concurrency 4; re-run, cached responses live in `.cache/encore/` |
-| Docker commands hang or fail | check `docker context show` is `kiri` and `kiri engine status`; do not switch to `desktop-linux` |
-| Windows path issues in scripts | scripts use `node:path` `resolve`; run from repo root |
+| Symptom                          | Fix                                                                                                   |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `bun: command not found: vitest` | `bun install`                                                                                         |
+| `engine-strict` warnings         | `.npmrc` sets `engine-strict=true` but `package.json` has no `engines`; harmless today                |
+| Stale preview                    | restart `vite preview` after rebuild                                                                  |
+| `bun run sync` network failures  | script retries 3x with 30 s timeout, concurrency 4; re-run, cached responses live in `.cache/encore/` |
+| Docker commands hang or fail     | check `docker context show` is `kiri` and `kiri engine status`; do not switch to `desktop-linux`      |
+| Windows path issues in scripts   | scripts use `node:path` `resolve`; run from repo root                                                 |

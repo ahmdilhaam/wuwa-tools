@@ -35,7 +35,7 @@ flowchart TD
 ```
 
 - `calc/` imports data JSON (`monsters.json`, `characters.json`) and lazy-loads `skills/*.json` and `weapons.json`.
-- `calc/weapon.ts` and `calc/skills.ts` import only *types* (`DictKey`, `Params`) from the i18n module; translation is injected via a `Translate` function argument to keep them pure.
+- `calc/weapon.ts` and `calc/skills.ts` import only _types_ (`DictKey`, `Params`) from the i18n module; translation is injected via a `Translate` function argument to keep them pure.
 - `data/merged.ts` joins `game/characters.json` (authoritative name/element/rarity/weapon/icon) with `characters.json` (build advice) by slug. A character without build advice renders "no build data yet".
 
 ## Routing and i18n lifecycle

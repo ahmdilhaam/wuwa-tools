@@ -4,19 +4,19 @@ Complements the root `DEVELOPMENT.md` (routing, i18n, data pipeline, SvelteKit 3
 
 ## Conventions observed in code
 
-| Topic | Convention (VERIFIED) |
-|---|---|
-| Indentation | Tabs. `damage.ts`: 89 tab-indented lines, 0 space-indented. (The generic "4 spaces" default does **not** apply here.) |
-| Line endings | LF (no CR in sampled files) |
-| Language | Identifiers + code comments English. Test names, script console output and some data comments are Indonesian. |
-| Components | Svelte 5 runes (`$state`, `$derived`, `$effect`, `$props`, `$bindable`). Runes mode is forced for all non-`node_modules` files. |
-| Imports | `#lib/<path>.ts` with extension (package.json `imports`). Inside `src/lib/calc/` many sibling imports are relative and extensionless (`./damage`, `./build`): both styles exist, prefer `#lib/...ts` for new code. |
-| Modules | Logic in plain `.ts` (testable with vitest, no Svelte). Reactive stores use `.svelte.ts` (`weaponStore.svelte.ts`, `i18n/index.svelte.ts`). |
-| Naming | camelCase functions, PascalCase components/types, kebab-case slugs/data files. Dictionary keys are dotted camelCase (`calc.weapon.reasonScaling`). |
-| Units | Internal `DamageInput` = fractions; `BuildState` = percent numbers, `NumField` may be empty/null/string; `num()` coerces empty/invalid to 0. |
-| Types | Generated data types in `src/lib/data/game/types.ts`; build-advice types in `src/lib/data/types.ts`. |
-| Styles | Global `src/app.css` plus scoped `<style>` in components. CSS variables (e.g. `--text-faint`) with WCAG AA contrast (see commit bbaf516). |
-| Accessibility | Skip link, ARIA tabs pattern with arrow keys on character page, ARIA combobox in `IconSelect.svelte`. Keep these when editing. |
+| Topic         | Convention (VERIFIED)                                                                                                                                                                                              |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Indentation   | Tabs. `damage.ts`: 89 tab-indented lines, 0 space-indented. (The generic "4 spaces" default does **not** apply here.)                                                                                              |
+| Line endings  | LF (no CR in sampled files)                                                                                                                                                                                        |
+| Language      | Identifiers + code comments English. Test names, script console output and some data comments are Indonesian.                                                                                                      |
+| Components    | Svelte 5 runes (`$state`, `$derived`, `$effect`, `$props`, `$bindable`). Runes mode is forced for all non-`node_modules` files.                                                                                    |
+| Imports       | `#lib/<path>.ts` with extension (package.json `imports`). Inside `src/lib/calc/` many sibling imports are relative and extensionless (`./damage`, `./build`): both styles exist, prefer `#lib/...ts` for new code. |
+| Modules       | Logic in plain `.ts` (testable with vitest, no Svelte). Reactive stores use `.svelte.ts` (`weaponStore.svelte.ts`, `i18n/index.svelte.ts`).                                                                        |
+| Naming        | camelCase functions, PascalCase components/types, kebab-case slugs/data files. Dictionary keys are dotted camelCase (`calc.weapon.reasonScaling`).                                                                 |
+| Units         | Internal `DamageInput` = fractions; `BuildState` = percent numbers, `NumField` may be empty/null/string; `num()` coerces empty/invalid to 0.                                                                       |
+| Types         | Generated data types in `src/lib/data/game/types.ts`; build-advice types in `src/lib/data/types.ts`.                                                                                                               |
+| Styles        | Global `src/app.css` plus scoped `<style>` in components. CSS variables (e.g. `--text-faint`) with WCAG AA contrast (see commit bbaf516).                                                                          |
+| Accessibility | Skip link, ARIA tabs pattern with arrow keys on character page, ARIA combobox in `IconSelect.svelte`. Keep these when editing.                                                                                     |
 
 ## Validation / error handling
 

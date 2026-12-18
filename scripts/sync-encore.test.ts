@@ -8,7 +8,7 @@ import {
 	hasPlaceholder,
 	renderedSonataText,
 	kebab,
-	parseMultiplier,
+	parseNumber,
 	parseWeaponEffects,
 	classifyEffectStat,
 	renderRefinement,
@@ -40,16 +40,16 @@ describe('stripRichText', () => {
 	});
 });
 
-describe('parseMultiplier', () => {
+describe('parseNumber', () => {
 	it('mengubah string persen ke angka', () => {
-		expect(parseMultiplier('181%')).toBe(181);
-		expect(parseMultiplier('53.50%')).toBe(53.5);
-		expect(parseMultiplier('587.50')).toBe(587.5);
+		expect(parseNumber('181%')).toBe(181);
+		expect(parseNumber('53.50%')).toBe(53.5);
+		expect(parseNumber('587.50')).toBe(587.5);
 	});
 	it('mengembalikan null untuk rumus atau kosong', () => {
-		expect(parseMultiplier('53.50%*4')).toBeNull();
-		expect(parseMultiplier('')).toBeNull();
-		expect(parseMultiplier(undefined)).toBeNull();
+		expect(parseNumber('53.50%*4')).toBeNull();
+		expect(parseNumber('')).toBeNull();
+		expect(parseNumber(undefined)).toBeNull();
 	});
 });
 
@@ -123,8 +123,20 @@ describe('parseWeaponEffects', () => {
 	it('Verdant Summit: Attribute DMG permanen + Heavy Attack DMG terpicu bertumpuk 2', () => {
 		const e = parseWeaponEffects(verdant);
 		expect(e).toHaveLength(2);
-		expect(e[0]).toMatchObject({ stat: 'dmgBonus', scope: 'all', values: [12, 15, 18, 21, 24], triggered: false, maxStacks: null });
-		expect(e[1]).toMatchObject({ stat: 'dmgBonus', scope: 'heavy', values: [24, 30, 36, 42, 48], triggered: true, maxStacks: 2 });
+		expect(e[0]).toMatchObject({
+			stat: 'dmgBonus',
+			scope: 'all',
+			values: [12, 15, 18, 21, 24],
+			triggered: false,
+			maxStacks: null
+		});
+		expect(e[1]).toMatchObject({
+			stat: 'dmgBonus',
+			scope: 'heavy',
+			values: [24, 30, 36, 42, 48],
+			triggered: true,
+			maxStacks: 2
+		});
 		expect(e[1].sentence).toContain('by 24%');
 	});
 
@@ -155,7 +167,13 @@ describe('parseWeaponEffects', () => {
 			"Increases Energy Regen by 12.8%/16%/19.2%/22.4%/25.6%. Incoming Resonator's ATK is increased by 10%/12.5%/15%/17.5%/20% for 14/14/14/14/14s, stackable for up to 1/1/1/1/1 times after the wielder casts Outro Skill."
 		);
 		expect(e[0]).toMatchObject({ stat: 'energyRegen', triggered: false });
-		expect(e[1]).toMatchObject({ stat: 'atkPct', scope: null, triggered: true, maxStacks: null, team: true });
+		expect(e[1]).toMatchObject({
+			stat: 'atkPct',
+			scope: null,
+			triggered: true,
+			maxStacks: null,
+			team: true
+		});
 	});
 
 	it('memecah satu angka ke beberapa scope dan mengenali DEF ignore, RES shred, Crit', () => {
@@ -170,7 +188,9 @@ describe('parseWeaponEffects', () => {
 			['defIgnore', 'liberation'],
 			['resShred', 'fusion']
 		]);
-		const cr = parseWeaponEffects('Increase Crit. Rate by 8%/10%/12%/14%/16%. Casting Resonance Liberation gives 24%/30%/36%/42%/48% Basic Attack DMG Bonus for 10/10/10/10/10s.');
+		const cr = parseWeaponEffects(
+			'Increase Crit. Rate by 8%/10%/12%/14%/16%. Casting Resonance Liberation gives 24%/30%/36%/42%/48% Basic Attack DMG Bonus for 10/10/10/10/10s.'
+		);
 		expect(cr[0]).toMatchObject({ stat: 'critRate', triggered: false });
 		expect(cr[1]).toMatchObject({ stat: 'dmgBonus', scope: 'basic', triggered: true });
 	});
@@ -187,7 +207,9 @@ describe('parseWeaponEffects', () => {
 	});
 
 	it('placeholder {i} dari DescParams ikut diurai', () => {
-		const e = parseWeaponEffects('Increases ATK by {0}.', [{ ArrayString: ['4%', '5%', '6%', '7%', '8%'] }]);
+		const e = parseWeaponEffects('Increases ATK by {0}.', [
+			{ ArrayString: ['4%', '5%', '6%', '7%', '8%'] }
+		]);
 		expect(e[0]).toMatchObject({ stat: 'atkPct', values: [4, 5, 6, 7, 8], triggered: false });
 	});
 
@@ -217,7 +239,9 @@ describe('templat angka (i18n)', () => {
 	});
 
 	it('round-trip tepat untuk semua teks pasif dan kalimat efek di weapons.json', () => {
-		const weapons = JSON.parse(readFileSync(resolve(__dirname, '../src/lib/data/game/weapons.json'), 'utf8'));
+		const weapons = JSON.parse(
+			readFileSync(resolve(__dirname, '../src/lib/data/game/weapons.json'), 'utf8')
+		);
 		let n = 0;
 		for (const w of weapons) {
 			const texts: string[] = [
@@ -261,7 +285,9 @@ describe('templat angka (i18n)', () => {
 	it('round-trip tepat untuk semua deskripsi skill dan sequence di semua file karakter', () => {
 		const dir = resolve(__dirname, '../src/lib/data/game/skills');
 		const files = readdirSync(dir).filter((f) => f.endsWith('.json'));
-		const chars = JSON.parse(readFileSync(resolve(dir, '../characters.json'), 'utf8')) as { slug: string }[];
+		const chars = JSON.parse(readFileSync(resolve(dir, '../characters.json'), 'utf8')) as {
+			slug: string;
+		}[];
 		expect(files.map((f) => f.slice(0, -5)).sort()).toEqual(chars.map((c) => c.slug).sort());
 		let n = 0;
 		for (const f of files) {
@@ -293,7 +319,10 @@ describe('templat angka (i18n)', () => {
 	it('applySkillI18n mengisi id skill dan sequence; templat unik berurutan', () => {
 		const mk = () => ({
 			slug: 'x',
-			skills: [{ description: { en: 'Up 5%.', id: 'Up 5%.' } }, { description: { en: 'Up 6%.', id: 'Up 6%.' } }],
+			skills: [
+				{ description: { en: 'Up 5%.', id: 'Up 5%.' } },
+				{ description: { en: 'Up 6%.', id: 'Up 6%.' } }
+			],
 			sequences: [{ description: { en: 'Down 7%.', id: 'Down 7%.' } }]
 		});
 		const f = mk();
@@ -305,8 +334,12 @@ describe('templat angka (i18n)', () => {
 	});
 
 	it('cleanGameTags: bentuk tunggal untuk 1, jamak selain itu, varian PC untuk Ipt', () => {
-		expect(cleanGameTags('gain 1 {Cus:Sap,S=stack P=stacks SapTag=A} of X')).toBe('gain 1 stack of X');
+		expect(cleanGameTags('gain 1 {Cus:Sap,S=stack P=stacks SapTag=A} of X')).toBe(
+			'gain 1 stack of X'
+		);
 		expect(cleanGameTags('gain 5 {Cus:Sap,S=stack P=stacks SapTag=A}')).toBe('gain 5 stacks');
-		expect(cleanGameTags('{Cus:Ipt,Touch=Tapping PC=Pressing Gamepad=Pressing} Normal Attack')).toBe('Pressing Normal Attack');
+		expect(
+			cleanGameTags('{Cus:Ipt,Touch=Tapping PC=Pressing Gamepad=Pressing} Normal Attack')
+		).toBe('Pressing Normal Attack');
 	});
 });

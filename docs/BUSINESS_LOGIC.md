@@ -53,13 +53,13 @@ Edge cases: non-finite outputs become 0 (`safe`); crit rate clamped to [0,1] onl
 
 Source: `reference/wuwa-damage-calculator/SKILL.md` (author's live testing). Enforced in code only where noted.
 
-| Rule | Enforced in code? |
-|---|---|
-| Rule 1: check damage-type classification (some Liberation skills count as Resonance Skill) | No. User/picker responsibility; picker uses source type |
-| Rule 2: stat page is final; add only combat-triggered buffs | Yes for weapons (permanent effects skipped). Echo set / inherent skills: user responsibility |
-| Rule 3: enemy RES 10%, own element 40% | Data matches (only 0.1/0.4 observed) |
-| Rule 4: DEF reduction before DEF ignore; ignore does not touch attacker term | Yes |
-| Rules 5-6: idle Forte stacks, inherent skill buffs not in stat page | No (documentation only) |
+| Rule                                                                                       | Enforced in code?                                                                            |
+| ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| Rule 1: check damage-type classification (some Liberation skills count as Resonance Skill) | No. User/picker responsibility; picker uses source type                                      |
+| Rule 2: stat page is final; add only combat-triggered buffs                                | Yes for weapons (permanent effects skipped). Echo set / inherent skills: user responsibility |
+| Rule 3: enemy RES 10%, own element 40%                                                     | Data matches (only 0.1/0.4 observed)                                                         |
+| Rule 4: DEF reduction before DEF ignore; ignore does not touch attacker term               | Yes                                                                                          |
+| Rules 5-6: idle Forte stacks, inherent skill buffs not in stat page                        | No (documentation only)                                                                      |
 
 ## 7. Echo scorer (VERIFIED: `calc/echoScore.ts`, `echoScore.test.ts`)
 

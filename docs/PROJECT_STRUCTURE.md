@@ -21,7 +21,7 @@
 │       │   ├── characters.json        GENERATED from reference markdown; characters.ts typed access
 │       │   ├── merged.ts              game + build data join (CharacterView)
 │       │   ├── echo-sets.ts, weapons.ts, mechanics.ts, substats.ts   hand-written bilingual data
-│       │   ├── types.ts, format.ts    shared types; escapeHtml/inlineMd
+│       │   ├── types.ts, format.ts    shared types; inlineMd (escapeHtml is internal)
 │       ├── i18n/                      index.svelte.ts (t, localize, gameText, formatNumber), id.ts, en.ts, dict/{calc,library,echo}.{id,en}.ts, types.ts
 │       ├── ui/                        ElementChip, FlagId, FlagUk, IconSelect (ARIA combobox), Portrait, Rarity
 │       └── assets/favicon.svg
@@ -40,13 +40,13 @@
 
 ## Where to look
 
-| Task | Location |
-|---|---|
-| Formula change | `src/lib/calc/damage.ts` + `damage.test.ts` |
-| New calculator input | `calc/build.ts`, `calc/share.ts`, `BuildInputs.svelte`, `i18n/dict/calc.*.ts`, `calculator/+page.svelte` |
-| New page | `src/routes/[[lang=lang]]/<name>/+page.svelte`, nav in `+layout.svelte`, `layout.nav.*` keys, home links |
-| UI strings | `src/lib/i18n/dict/` and `id.ts`/`en.ts` |
-| Weapon passive parsing | `scripts/encore-helpers.ts` (`parseWeaponEffects`) |
-| Enemy presets | derived from `data/game/monsters.json` in `calc/enemies.ts` |
-| Tests | `src/lib/calc/*.test.ts`, `scripts/sync-encore.test.ts` |
-| Migrations | none (no database) |
+| Task                   | Location                                                                                                 |
+| ---------------------- | -------------------------------------------------------------------------------------------------------- |
+| Formula change         | `src/lib/calc/damage.ts` + `damage.test.ts`                                                              |
+| New calculator input   | `calc/build.ts`, `calc/share.ts`, `BuildInputs.svelte`, `i18n/dict/calc.*.ts`, `calculator/+page.svelte` |
+| New page               | `src/routes/[[lang=lang]]/<name>/+page.svelte`, nav in `+layout.svelte`, `layout.nav.*` keys, home links |
+| UI strings             | `src/lib/i18n/dict/` and `id.ts`/`en.ts`                                                                 |
+| Weapon passive parsing | `scripts/encore-helpers.ts` (`parseWeaponEffects`)                                                       |
+| Enemy presets          | derived from `data/game/monsters.json` in `calc/enemies.ts`                                              |
+| Tests                  | `src/lib/calc/*.test.ts`, `scripts/sync-encore.test.ts`                                                  |
+| Migrations             | none (no database)                                                                                       |

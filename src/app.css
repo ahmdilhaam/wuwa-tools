@@ -362,16 +362,34 @@ th.num {
 	border-radius: 1px;
 }
 
-.el-aero { --c: var(--el-aero); }
-.el-glacio { --c: var(--el-glacio); }
-.el-fusion { --c: var(--el-fusion); }
-.el-electro { --c: var(--el-electro); }
-.el-spectro { --c: var(--el-spectro); }
-.el-havoc { --c: var(--el-havoc); }
-.el-physical { --c: var(--el-physical); }
+.el-aero {
+	--c: var(--el-aero);
+}
+.el-glacio {
+	--c: var(--el-glacio);
+}
+.el-fusion {
+	--c: var(--el-fusion);
+}
+.el-electro {
+	--c: var(--el-electro);
+}
+.el-spectro {
+	--c: var(--el-spectro);
+}
+.el-havoc {
+	--c: var(--el-havoc);
+}
+.el-physical {
+	--c: var(--el-physical);
+}
 
-.r5 { --r: var(--gold); }
-.r4 { --r: var(--violet); }
+.r5 {
+	--r: var(--gold);
+}
+.r4 {
+	--r: var(--violet);
+}
 
 .muted {
 	color: var(--text-muted);
