@@ -1,6 +1,6 @@
 // Safely formats inline markdown: escape HTML first, then turn **bold** into <strong>.
 
-export function escapeHtml(s: string): string {
+function escapeHtml(s: string): string {
 	return s
 		.replace(/&/g, '&amp;')
 		.replace(/</g, '&lt;')

@@ -30,15 +30,40 @@ const pctRolls = [6.4, 7.1, 7.9, 8.6, 9.4, 10.1, 10.9, 11.6];
 
 // Same ranges as the substatRows table (Chasey dataset) in src/lib/data/substats.ts.
 export const substatDefs: SubstatDef[] = [
-	{ key: 'critRate', label: 'Crit Rate', percent: true, rolls: [6.3, 6.9, 7.5, 8.1, 8.7, 9.3, 9.9, 10.5] },
-	{ key: 'critDmg', label: 'Crit DMG', percent: true, rolls: [12.6, 13.8, 15.0, 16.2, 17.4, 18.6, 19.8, 21.0] },
+	{
+		key: 'critRate',
+		label: 'Crit Rate',
+		percent: true,
+		rolls: [6.3, 6.9, 7.5, 8.1, 8.7, 9.3, 9.9, 10.5]
+	},
+	{
+		key: 'critDmg',
+		label: 'Crit DMG',
+		percent: true,
+		rolls: [12.6, 13.8, 15.0, 16.2, 17.4, 18.6, 19.8, 21.0]
+	},
 	{ key: 'atkPct', label: 'ATK%', percent: true, rolls: pctRolls },
 	{ key: 'atkFlat', label: 'Flat ATK', percent: false, rolls: [30, 40, 50, 60] },
 	{ key: 'hpPct', label: 'HP%', percent: true, rolls: pctRolls },
-	{ key: 'hpFlat', label: 'Flat HP', percent: false, rolls: [320, 360, 390, 430, 470, 510, 540, 580] },
-	{ key: 'defPct', label: 'DEF%', percent: true, rolls: [8.1, 9.0, 10.0, 10.9, 11.8, 12.8, 13.8, 14.7] },
+	{
+		key: 'hpFlat',
+		label: 'Flat HP',
+		percent: false,
+		rolls: [320, 360, 390, 430, 470, 510, 540, 580]
+	},
+	{
+		key: 'defPct',
+		label: 'DEF%',
+		percent: true,
+		rolls: [8.1, 9.0, 10.0, 10.9, 11.8, 12.8, 13.8, 14.7]
+	},
 	{ key: 'defFlat', label: 'Flat DEF', percent: false, rolls: [40, 50, 60, 70] },
-	{ key: 'energyRegen', label: 'Energy Regen', percent: true, rolls: [6.8, 7.6, 8.4, 9.2, 10.0, 10.8, 11.6, 12.4] },
+	{
+		key: 'energyRegen',
+		label: 'Energy Regen',
+		percent: true,
+		rolls: [6.8, 7.6, 8.4, 9.2, 10.0, 10.8, 11.6, 12.4]
+	},
 	{ key: 'basicDmg', label: 'Basic Attack DMG', percent: true, rolls: pctRolls },
 	{ key: 'heavyDmg', label: 'Heavy Attack DMG', percent: true, rolls: pctRolls },
 	{ key: 'skillDmg', label: 'Resonance Skill DMG', percent: true, rolls: pctRolls },
@@ -52,13 +77,14 @@ export function substatDef(key: SubstatKey): SubstatDef {
 }
 
 /** Weight per priority group (index 0 = most important); the 7th group onward uses the last value. */
-export const groupWeights = [1, 0.8, 0.6, 0.45, 0.3, 0.2, 0.1];
+const groupWeights = [1, 0.8, 0.6, 0.45, 0.3, 0.2, 0.1];
 /** Conditional ER ("until breakpoint", "to 120%") is only useful up to the target, so its weight is capped. */
-export const conditionalWeightCap = 0.5;
+const conditionalWeightCap = 0.5;
 export const maxSubstats = 5;
 
 /** Generic priority when no character is picked or it has no build data yet. */
-export const genericPriority = 'CRIT Rate = CRIT DMG > ATK% > Energy Regen (until satisfied) > Flat ATK';
+export const genericPriority =
+	'CRIT Rate = CRIT DMG > ATK% > Energy Regen (until satisfied) > Flat ATK';
 
 const conditionalPattern = /until|\bto\b|breakpoint|satisf|requirement|threshold|~|\d+%/i;
 
@@ -118,7 +144,12 @@ export function parsePriority(text: string): PriorityEntry[] {
 		seen.add(key);
 		groupUsed = true;
 		const base = groupWeights[Math.min(group, groupWeights.length - 1)];
-		entries.push({ key, group, conditional, weight: conditional ? Math.min(base, conditionalWeightCap) : base });
+		entries.push({
+			key,
+			group,
+			conditional,
+			weight: conditional ? Math.min(base, conditionalWeightCap) : base
+		});
 	}
 	return entries;
 }
@@ -128,7 +159,7 @@ export interface EchoSubstat {
 	value: number;
 }
 
-export interface ScoredSubstat extends EchoSubstat {
+interface ScoredSubstat extends EchoSubstat {
 	/** Value ÷ maximum roll, 0–1. */
 	quality: number;
 	tier: RollTier;
@@ -154,12 +185,13 @@ const tiers: RollTier[] = ['low', 'midLow', 'midHigh', 'high'];
 export function rollTier(key: SubstatKey, value: number): { tier: RollTier; offTable: boolean } {
 	const { rolls } = substatDef(key);
 	let best = 0;
-	for (let i = 1; i < rolls.length; i++) if (Math.abs(rolls[i] - value) < Math.abs(rolls[best] - value)) best = i;
+	for (let i = 1; i < rolls.length; i++)
+		if (Math.abs(rolls[i] - value) < Math.abs(rolls[best] - value)) best = i;
 	const tier = tiers[Math.floor((best * tiers.length) / rolls.length)];
 	return { tier, offTable: Math.abs(rolls[best] - value) > 1e-6 };
 }
 
-export const gradeThresholds: [Grade, number][] = [
+const gradeThresholds: [Grade, number][] = [
 	['S', 80],
 	['A', 65],
 	['B', 50],
@@ -171,7 +203,7 @@ export function gradeOf(score: number): Grade {
 	return gradeThresholds.find(([, min]) => score >= min)![0];
 }
 
-export function idealPoints(priority: PriorityEntry[]): number {
+function idealPoints(priority: PriorityEntry[]): number {
 	return priority
 		.map((p) => p.weight)
 		.sort((a, b) => b - a)

@@ -32,8 +32,16 @@
 	});
 
 	const library = $derived([
-		{ href: '/echo-sets/', title: t('layout.nav.echoSets'), text: t('home.library.echoSets', { count: 37 }) },
-		{ href: '/weapons/', title: t('layout.nav.weapons'), text: t('home.library.weapons', { count: 125 }) },
+		{
+			href: '/echo-sets/',
+			title: t('layout.nav.echoSets'),
+			text: t('home.library.echoSets', { count: 37 })
+		},
+		{
+			href: '/weapons/',
+			title: t('layout.nav.weapons'),
+			text: t('home.library.weapons', { count: 125 })
+		},
 		{ href: '/mechanics/', title: t('layout.nav.mechanics'), text: t('home.library.mechanics') }
 	]);
 </script>
@@ -59,7 +67,13 @@
 				{#each g.list as { game: c } (c.slug)}
 					<li>
 						<a href={localize(`/characters/${c.slug}/`)} title={c.name} aria-label={c.name}>
-							<Portrait src={c.icon} name={c.name} element={c.element} rarity={c.rarity} size={64} />
+							<Portrait
+								src={c.icon}
+								name={c.name}
+								element={c.element}
+								rarity={c.rarity}
+								size={64}
+							/>
 						</a>
 					</li>
 				{/each}

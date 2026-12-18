@@ -31,7 +31,11 @@ describe('tabel roll', () => {
 		for (const row of substatRows) {
 			const label = typeof row.stat === 'string' ? row.stat : row.stat.en;
 			const key = byLabel[label];
-			const numbers = (s: string) => s.replace(/\(.*?\)/g, '').match(/\d+(\.\d+)?/g)!.map(Number);
+			const numbers = (s: string) =>
+				s
+					.replace(/\(.*?\)/g, '')
+					.match(/\d+(\.\d+)?/g)!
+					.map(Number);
 			expect(minRoll(key), label).toBe(numbers(row.low)[0]);
 			expect(maxRoll(key), label).toBe(numbers(row.high).at(-1));
 		}
@@ -54,7 +58,9 @@ describe('tabel roll', () => {
 
 describe('parsePriority', () => {
 	it('mengelompokkan = dan memisah >', () => {
-		const p = parsePriority('ER (until breakpoint) >= CRIT Rate = CRIT DMG > ATK% > Flat ATK = Heavy DMG%');
+		const p = parsePriority(
+			'ER (until breakpoint) >= CRIT Rate = CRIT DMG > ATK% > Flat ATK = Heavy DMG%'
+		);
 		expect(p.map((e) => [e.key, e.group])).toEqual([
 			['energyRegen', 0],
 			['critRate', 1],
@@ -75,18 +81,16 @@ describe('parsePriority', () => {
 	it('mengenali alias: CR/CD, Res. Skill, Basic ATK DMG, flat ATK, HP flat', () => {
 		const keys = (s: string) => parsePriority(s).map((e) => e.key);
 		expect(keys('CR/CD > ATK%')).toEqual(['critRate', 'critDmg', 'atkPct']);
-		expect(keys('Res. Skill DMG% > Basic ATK DMG% > ATK flat > HP flat > Res. Liberation DMG')).toEqual([
-			'skillDmg',
-			'basicDmg',
-			'atkFlat',
-			'hpFlat',
-			'liberationDmg'
-		]);
+		expect(
+			keys('Res. Skill DMG% > Basic ATK DMG% > ATK flat > HP flat > Res. Liberation DMG')
+		).toEqual(['skillDmg', 'basicDmg', 'atkFlat', 'hpFlat', 'liberationDmg']);
 		expect(keys('Skill ATK DMG% > flat DEF > DEF%')).toEqual(['skillDmg', 'defFlat', 'defPct']);
 	});
 
 	it('mengabaikan stat yang muncul lagi dan catatan dalam kurung', () => {
-		const p = parsePriority('ER (until 250%) > CRIT Rate = CRIT DMG > ER (above 250% for extra ATK scaling) > ATK%');
+		const p = parsePriority(
+			'ER (until 250%) > CRIT Rate = CRIT DMG > ER (above 250% for extra ATK scaling) > ATK%'
+		);
 		expect(p.map((e) => e.key)).toEqual(['energyRegen', 'critRate', 'critDmg', 'atkPct']);
 		expect(p.find((e) => e.key === 'atkPct')!.group).toBe(2);
 	});
@@ -101,10 +105,15 @@ describe('parsePriority', () => {
 
 describe('scoreEcho', () => {
 	const generic = parsePriority(genericPriority);
-	const at = (key: SubstatKey, pick: 'max' | 'min') => ({ key, value: pick === 'max' ? maxRoll(key) : minRoll(key) });
+	const at = (key: SubstatKey, pick: 'max' | 'min') => ({
+		key,
+		value: pick === 'max' ? maxRoll(key) : minRoll(key)
+	});
 
 	it('lima stat teratas dengan roll maksimum = 100 (S)', () => {
-		const echo = (['critRate', 'critDmg', 'atkPct', 'energyRegen', 'atkFlat'] as const).map((k) => at(k, 'max'));
+		const echo = (['critRate', 'critDmg', 'atkPct', 'energyRegen', 'atkFlat'] as const).map((k) =>
+			at(k, 'max')
+		);
 		const r = scoreEcho(echo, generic);
 		expect(r.score).toBeCloseTo(100);
 		expect(r.grade).toBe('S');
@@ -125,7 +134,9 @@ describe('scoreEcho', () => {
 	});
 
 	it('stat yang tidak diprioritaskan bernilai nol walau roll maksimum', () => {
-		const echo = (['hpFlat', 'defFlat', 'defPct', 'hpPct', 'heavyDmg'] as const).map((k) => at(k, 'max'));
+		const echo = (['hpFlat', 'defFlat', 'defPct', 'hpPct', 'heavyDmg'] as const).map((k) =>
+			at(k, 'max')
+		);
 		const r = scoreEcho(echo, generic);
 		expect(r.score).toBe(0);
 		expect(r.grade).toBe('D');
@@ -141,7 +152,9 @@ describe('scoreEcho', () => {
 
 	it('prioritas karakter mengubah skor: HP% bernilai untuk Shorekeeper, nol untuk DPS ATK', () => {
 		const echo = [at('hpPct', 'max'), at('hpFlat', 'max')];
-		expect(scoreEcho(echo, parsePriority('ER% (to 250% total) > HP% > HP flat')).score).toBeGreaterThan(50);
+		expect(
+			scoreEcho(echo, parsePriority('ER% (to 250% total) > HP% > HP flat')).score
+		).toBeGreaterThan(50);
 		expect(scoreEcho(echo, generic).score).toBe(0);
 	});
 

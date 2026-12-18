@@ -102,7 +102,13 @@ export interface ForteRow {
 export const forteRows: ForteRow[] = [
 	{ skillShare: '1–9%', recommendation: { id: 'Lv1 atau Lv6', en: 'Lv1 or Lv6' } },
 	{ skillShare: '≤10%', recommendation: { id: 'Minimal Lv6', en: 'At least Lv6' } },
-	{ skillShare: '10–14%', recommendation: { id: 'Lv6–8, atau maks jika budget cukup', en: 'Lv6–8, or max if budget allows' } },
+	{
+		skillShare: '10–14%',
+		recommendation: {
+			id: 'Lv6–8, atau maks jika budget cukup',
+			en: 'Lv6–8, or max if budget allows'
+		}
+	},
 	{ skillShare: '≥15%', recommendation: { id: 'Lv10 (maks)', en: 'Lv10 (max)' } }
 ];
 
@@ -119,6 +125,12 @@ export const statTargets: { stat: string; goal: LocalizedText }[] = [
 			en: '~70%:265% (crit weapon) or 65%:225% (non-crit)'
 		}
 	},
-	{ stat: 'ATK', goal: { id: '1800–2100+ tergantung karakter', en: '1800–2100+ depending on character' } },
-	{ stat: 'ER', goal: { id: 'Bervariasi — lihat entri karakter', en: 'Varies; see the character entry' } }
+	{
+		stat: 'ATK',
+		goal: { id: '1800–2100+ tergantung karakter', en: '1800–2100+ depending on character' }
+	},
+	{
+		stat: 'ER',
+		goal: { id: 'Bervariasi — lihat entri karakter', en: 'Varies; see the character entry' }
+	}
 ];

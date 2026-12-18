@@ -29,7 +29,8 @@ export const library_en = {
 		back: 'All resonators',
 		source: 'Source: {source}',
 		subnavLabel: 'Page sections',
-		noBuildNotice: 'No build data for this resonator yet. The skill and sequence data below come from the game.',
+		noBuildNotice:
+			'No build data for this resonator yet. The skill and sequence data below come from the game.',
 		notFinalNotice:
 			"This build advice is not final. This resonator's best team has probably not been released yet, so the recommendations may change after a new character or patch.",
 		gameTextEnglish: 'Game text (English)',
@@ -62,7 +63,8 @@ export const library_en = {
 	},
 	echoSets: {
 		title: 'Echo sets',
-		intro: '{count} Sonata sets. Bonus text is from the game; abbreviations and notes are hand-written.',
+		intro:
+			'{count} Sonata sets. Bonus text is from the game; abbreviations and notes are hand-written.',
 		searchLabel: 'Search sets',
 		searchPlaceholder: 'Search by set, abbreviation, or echo',
 		echoCount: '{count} echoes',

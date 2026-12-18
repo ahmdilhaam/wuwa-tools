@@ -1,7 +1,12 @@
 <script lang="ts">
 	import characters from '#lib/data/game/characters.json';
 	import { formatNumber, getLocale, t } from '#lib/i18n/index.svelte.ts';
-	import type { CharacterSkills, GameCharacter, MonsterClass, WeaponEffect } from '#lib/data/game/types.ts';
+	import type {
+		CharacterSkills,
+		GameCharacter,
+		MonsterClass,
+		WeaponEffect
+	} from '#lib/data/game/types.ts';
 	import {
 		CUSTOM_ENEMY_ID,
 		elementLabels,
@@ -16,7 +21,16 @@
 	import { weaponStore } from './weaponStore.svelte';
 	import IconSelect, { type IconOption } from '#lib/ui/IconSelect.svelte';
 	import { loadCharacterSkills } from './skillLoader';
-	import { isDamageHit, mapDamageType, mvAt, scalingFieldLabel, scalingOf, scalingLabels, sumAllSkillsMv, sumSkillMv } from './skills';
+	import {
+		isDamageHit,
+		mapDamageType,
+		mvAt,
+		scalingFieldLabel,
+		scalingOf,
+		scalingLabels,
+		sumAllSkillsMv,
+		sumSkillMv
+	} from './skills';
 
 	let { build = $bindable() }: { build: BuildState } = $props();
 	// Compare mode renders two BuildInputs: hint ids must be unique per instance.
@@ -27,7 +41,7 @@
 		{ value: '', label: t('calc.inputs.manual') },
 		...chars.map((c) => ({ value: c.slug, label: c.name, icon: c.icon, rarity: c.rarity }))
 	]);
-	const isCustom =$derived(build.enemyId === CUSTOM_ENEMY_ID);
+	const isCustom = $derived(build.enemyId === CUSTOM_ENEMY_ID);
 	const pickedChar = $derived(chars.find((x) => x.slug === build.pickCharacter) ?? null);
 	const presetRes = $derived(Math.round(baseResOf(build) * 10000) / 100);
 
@@ -55,7 +69,11 @@
 	const skillOptions = $derived<IconOption[]>([
 		{ value: '', label: loadingSkills ? t('calc.inputs.loading') : t('calc.inputs.pickSkill') },
 		{ value: 'all', label: t('calc.inputs.sumAllSkills') },
-		...(charSkills?.skills ?? []).map((s, i) => ({ value: String(i), label: `${s.name} (${s.type})`, icon: s.icon }))
+		...(charSkills?.skills ?? []).map((s, i) => ({
+			value: String(i),
+			label: `${s.name} (${s.type})`,
+			icon: s.icon
+		}))
 	]);
 	const allSkills = $derived(
 		build.pickSkill === 'all' && charSkills ? sumAllSkillsMv(charSkills.skills, level) : null
@@ -85,7 +103,8 @@
 		build.pickWeapon = '';
 		build.weaponToggles = {};
 		const c = chars.find((x) => x.slug === build.pickCharacter);
-		if (c && (elements as readonly string[]).includes(c.element)) build.element = c.element as Element;
+		if (c && (elements as readonly string[]).includes(c.element))
+			build.element = c.element as Element;
 	}
 
 	function onSkill() {
@@ -124,19 +143,28 @@
 	const weapon = $derived(weaponStore.find(build.pickWeapon));
 	const weaponChoices = $derived.by(() => {
 		const all = weaponStore.list ?? [];
-		const list = pickedChar && !showAllWeapons ? all.filter((w) => w.type === pickedChar.weaponType) : all;
+		const list =
+			pickedChar && !showAllWeapons ? all.filter((w) => w.type === pickedChar.weaponType) : all;
 		return weapon && !list.includes(weapon) ? [weapon, ...list] : list;
 	});
 	const weaponOptions = $derived<IconOption[]>([
 		{ value: '', label: t('calc.weapon.none') },
-		...weaponChoices.map((w) => ({ value: String(w.id), label: `${w.name} (${w.type})`, icon: w.icon, rarity: w.rarity })),
-		...(!weaponStore.list && build.pickWeapon ? [{ value: build.pickWeapon, label: t('calc.inputs.loading') }] : [])
+		...weaponChoices.map((w) => ({
+			value: String(w.id),
+			label: `${w.name} (${w.type})`,
+			icon: w.icon,
+			rarity: w.rarity
+		})),
+		...(!weaponStore.list && build.pickWeapon
+			? [{ value: build.pickWeapon, label: t('calc.inputs.loading') }]
+			: [])
 	]);
 	const contrib = $derived(weaponContribution(build, weapon, pickedChar));
 	const nf = { format: (n: number) => formatNumber(n, { maximumFractionDigits: 2 }) };
 	const fmt = (n: number) => nf.format(Math.round(n * 100) / 100);
 	// Effect sentence from bilingual game data: Indonesian uses the translation when available.
-	const sentenceOf = (e: WeaponEffect) => (getLocale() === 'id' ? (e.sentenceId ?? e.sentence) : e.sentence);
+	const sentenceOf = (e: WeaponEffect) =>
+		getLocale() === 'id' ? (e.sentenceId ?? e.sentence) : e.sentence;
 	const refine = $derived(clampRefine(build.pickRefine));
 	const secondaryUnit = (name: string) =>
 		name.endsWith('%') || name.startsWith('Crit') || name === 'Energy Regen' ? '%' : '';
@@ -207,7 +235,7 @@
 						onchange={applyPick}
 						aria-describedby="{uid}-skill-level"
 					/>
-				<span class="hint" id="{uid}-skill-level">{t('calc.inputs.skillLevelHint')}</span>
+					<span class="hint" id="{uid}-skill-level">{t('calc.inputs.skillLevelHint')}</span>
 				</label>
 			{/if}
 		</div>
@@ -218,10 +246,15 @@
 		{/if}
 		{#if allSkills}
 			<p class="note">
-				{t('calc.inputs.allSkillsNote', { mv: nf.format(allSkills.mv), stat: scalingLabels[allSkills.stat] })}
+				{t('calc.inputs.allSkillsNote', {
+					mv: nf.format(allSkills.mv),
+					stat: scalingLabels[allSkills.stat]
+				})}
 			</p>
 		{/if}
-		{#if mvEdited}<p class="note warn">{t('calc.inputs.mvEdited', { mv: nf.format(build.pickedMv ?? 0) })}</p>{/if}
+		{#if mvEdited}<p class="note warn">
+				{t('calc.inputs.mvEdited', { mv: nf.format(build.pickedMv ?? 0) })}
+			</p>{/if}
 	</fieldset>
 
 	<fieldset>
@@ -229,17 +262,32 @@
 		<div class="grid">
 			<label>
 				{t('calc.inputs.attackerLevel')}
-				<input type="number" step="1" bind:value={build.attackerLevel} aria-describedby="{uid}-atk-level" />
+				<input
+					type="number"
+					step="1"
+					bind:value={build.attackerLevel}
+					aria-describedby="{uid}-atk-level"
+				/>
 				<span class="hint" id="{uid}-atk-level">{t('calc.inputs.attackerLevelHint')}</span>
 			</label>
 			<label>
 				{scalingLabel}
-				<input type="number" step="any" bind:value={build.scalingStat} aria-describedby="{uid}-scaling" />
+				<input
+					type="number"
+					step="any"
+					bind:value={build.scalingStat}
+					aria-describedby="{uid}-scaling"
+				/>
 				<span class="hint" id="{uid}-scaling">{t('calc.inputs.scalingHint')}</span>
 			</label>
 			<label>
 				{t('calc.inputs.critRate')}
-				<input type="number" step="any" bind:value={build.critRatePct} aria-describedby="{uid}-cr" />
+				<input
+					type="number"
+					step="any"
+					bind:value={build.critRatePct}
+					aria-describedby="{uid}-cr"
+				/>
 				<span class="hint" id="{uid}-cr">{t('calc.inputs.critRateHint')}</span>
 			</label>
 			<label>
@@ -278,7 +326,13 @@
 				<span class="field-label" id="{uid}-refine-label">{t('calc.weapon.refinement')}</span>
 				<div class="segmented" role="group" aria-labelledby="{uid}-refine-label">
 					{#each [1, 2, 3, 4, 5] as n (n)}
-						<button type="button" aria-pressed={refine === n} onclick={() => (build.pickRefine = n)}>R{n}</button>
+						<button
+							type="button"
+							aria-pressed={refine === n}
+							onclick={() => (build.pickRefine = n)}
+						>
+							R{n}
+						</button>
 					{/each}
 				</div>
 			</div>
@@ -304,13 +358,18 @@
 			{:else}
 				<ul class="effects" aria-label={t('calc.weapon.effectsLabel', { weapon: weapon.name })}>
 					{#each contrib.effects as r (r.index)}
-						<li class="effect" class:muted={r.kind !== 'toggle'} class:inactive={r.kind === 'toggle' && !r.applies}>
+						<li
+							class="effect"
+							class:muted={r.kind !== 'toggle'}
+							class:inactive={r.kind === 'toggle' && !r.applies}
+						>
 							{#if r.kind === 'toggle'}
 								<label class="check">
 									<input
 										type="checkbox"
 										checked={r.on}
-										onchange={(ev) => setToggle(r.index, r.effect, { on: ev.currentTarget.checked })}
+										onchange={(ev) =>
+											setToggle(r.index, r.effect, { on: ev.currentTarget.checked })}
 									/>
 									<span>{sentenceOf(r.effect)}</span>
 								</label>
@@ -326,12 +385,15 @@
 											max={r.effect.maxStacks}
 											step="1"
 											value={r.stacks}
-											oninput={(ev) => setToggle(r.index, r.effect, { stacks: ev.currentTarget.valueAsNumber })}
+											oninput={(ev) =>
+												setToggle(r.index, r.effect, { stacks: ev.currentTarget.valueAsNumber })}
 										/>
 									</label>
 								{/if}
 								{#if !r.applies}
-									<span class="result none">{r.reason ? t(r.reason.key, r.reason.params) : ''}</span>
+									<span class="result none">
+										{r.reason ? t(r.reason.key, r.reason.params) : ''}
+									</span>
 								{:else if r.on}
 									<span class="result">{effectAmountLabel(r, fmt, t)}</span>
 								{/if}
@@ -362,7 +424,12 @@
 			</label>
 			<label>
 				{t('calc.inputs.eleDmg')}
-				<input type="number" step="any" bind:value={build.elementBonusPct} aria-describedby="{uid}-ele-dmg" />
+				<input
+					type="number"
+					step="any"
+					bind:value={build.elementBonusPct}
+					aria-describedby="{uid}-ele-dmg"
+				/>
 				<span class="hint" id="{uid}-ele-dmg">{t('calc.inputs.eleDmgHint')}</span>
 			</label>
 			<label>
@@ -376,27 +443,52 @@
 			</label>
 			<label>
 				{t('calc.inputs.typeDmg')}
-				<input type="number" step="any" bind:value={build.typeBonusPct} aria-describedby="{uid}-type-dmg" />
+				<input
+					type="number"
+					step="any"
+					bind:value={build.typeBonusPct}
+					aria-describedby="{uid}-type-dmg"
+				/>
 				<span class="hint" id="{uid}-type-dmg">{t('calc.inputs.typeDmgHint')}</span>
 			</label>
 			<label>
 				{t('calc.inputs.generalDmg')}
-				<input type="number" step="any" bind:value={build.generalBonusPct} aria-describedby="{uid}-general" />
+				<input
+					type="number"
+					step="any"
+					bind:value={build.generalBonusPct}
+					aria-describedby="{uid}-general"
+				/>
 				<span class="hint" id="{uid}-general">{t('calc.inputs.generalDmgHint')}</span>
 			</label>
 			<label>
 				{t('calc.inputs.combat')}
-				<input type="number" step="any" bind:value={build.combatBonusPct} aria-describedby="{uid}-combat" />
+				<input
+					type="number"
+					step="any"
+					bind:value={build.combatBonusPct}
+					aria-describedby="{uid}-combat"
+				/>
 				<span class="hint" id="{uid}-combat">{t('calc.inputs.combatHint')}</span>
 			</label>
 			<label>
 				{t('calc.inputs.amplify')}
-				<input type="number" step="any" bind:value={build.amplifyPct} aria-describedby="{uid}-amplify" />
+				<input
+					type="number"
+					step="any"
+					bind:value={build.amplifyPct}
+					aria-describedby="{uid}-amplify"
+				/>
 				<span class="hint" id="{uid}-amplify">{t('calc.inputs.amplifyHint')}</span>
 			</label>
 			<label>
 				{t('calc.inputs.special')}
-				<input type="number" step="any" bind:value={build.specialPct} aria-describedby="{uid}-special" />
+				<input
+					type="number"
+					step="any"
+					bind:value={build.specialPct}
+					aria-describedby="{uid}-special"
+				/>
 				<span class="hint" id="{uid}-special">{t('calc.inputs.specialHint')}</span>
 			</label>
 		</div>
@@ -407,7 +499,11 @@
 		<div class="grid">
 			<label>
 				{t('calc.inputs.enemySearch')}
-				<input type="search" placeholder={t('calc.inputs.enemySearchPlaceholder')} bind:value={enemyQuery} />
+				<input
+					type="search"
+					placeholder={t('calc.inputs.enemySearchPlaceholder')}
+					bind:value={enemyQuery}
+				/>
 			</label>
 			<label>
 				{t('calc.inputs.rarity')}
@@ -430,13 +526,23 @@
 			</label>
 			<label>
 				{t('calc.inputs.enemyLevel')}
-				<input type="number" step="1" bind:value={build.enemyLevel} aria-describedby="{uid}-enemy-level" />
+				<input
+					type="number"
+					step="1"
+					bind:value={build.enemyLevel}
+					aria-describedby="{uid}-enemy-level"
+				/>
 				<span class="hint" id="{uid}-enemy-level">{t('calc.inputs.enemyLevelHint')}</span>
 			</label>
 			{#if isCustom}
 				<label>
 					{t('calc.inputs.baseRes')}
-					<input type="number" step="any" bind:value={build.customResPct} aria-describedby="{uid}-res" />
+					<input
+						type="number"
+						step="any"
+						bind:value={build.customResPct}
+						aria-describedby="{uid}-res"
+					/>
 					<span class="hint" id="{uid}-res">{t('calc.inputs.baseResHint')}</span>
 				</label>
 			{:else}
@@ -448,17 +554,32 @@
 			{/if}
 			<label>
 				{t('calc.inputs.defReduction')}
-				<input type="number" step="any" bind:value={build.defReductionPct} aria-describedby="{uid}-def-red" />
+				<input
+					type="number"
+					step="any"
+					bind:value={build.defReductionPct}
+					aria-describedby="{uid}-def-red"
+				/>
 				<span class="hint" id="{uid}-def-red">{t('calc.inputs.defReductionHint')}</span>
 			</label>
 			<label>
 				{t('calc.inputs.defIgnore')}
-				<input type="number" step="any" bind:value={build.defIgnorePct} aria-describedby="{uid}-def-ign" />
+				<input
+					type="number"
+					step="any"
+					bind:value={build.defIgnorePct}
+					aria-describedby="{uid}-def-ign"
+				/>
 				<span class="hint" id="{uid}-def-ign">{t('calc.inputs.defIgnoreHint')}</span>
 			</label>
 			<label>
 				{t('calc.inputs.resShred')}
-				<input type="number" step="any" bind:value={build.resShredPct} aria-describedby="{uid}-res-shred" />
+				<input
+					type="number"
+					step="any"
+					bind:value={build.resShredPct}
+					aria-describedby="{uid}-res-shred"
+				/>
 				<span class="hint" id="{uid}-res-shred">{t('calc.inputs.resShredHint')}</span>
 			</label>
 		</div>

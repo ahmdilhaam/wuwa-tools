@@ -149,7 +149,8 @@ function fail(msg: string): never {
 	process.exit(1);
 }
 function need<T>(v: T | null | undefined, what: string): T {
-	if (v === null || v === undefined || (typeof v === 'string' && v === '')) fail(`field wajib kosong: ${what}`);
+	if (v === null || v === undefined || (typeof v === 'string' && v === ''))
+		fail(`field wajib kosong: ${what}`);
 	return v;
 }
 function nonEmpty<T>(arr: T[] | undefined, what: string): T[] {
@@ -178,7 +179,11 @@ async function writeJson(rel: string, data: unknown) {
 
 // ---------- characters ----------
 
-async function syncCharacters(): Promise<{ chars: GameCharacter[]; idOk: boolean; skillFiles: number }> {
+async function syncCharacters(): Promise<{
+	chars: GameCharacter[];
+	idOk: boolean;
+	skillFiles: number;
+}> {
 	const list = await api('en', 'character');
 	const roles = nonEmpty(list?.roleList, 'character');
 
@@ -216,8 +221,13 @@ async function syncCharacters(): Promise<{ chars: GameCharacter[]; idOk: boolean
 
 	// Probe: does /api/id/ actually contain translated skill text?
 	const probe = await api('id', `character/${chars[0].id}`);
-	const idOk = !!probe?.Skills?.some((s: any) => typeof s.SkillDescribe === 'string' && s.SkillDescribe.length > 0);
-	if (!idOk) console.warn('PERINGATAN: /api/id/character tidak berisi teks terjemahan; id diisi salinan en.');
+	const idOk = !!probe?.Skills?.some(
+		(s: any) => typeof s.SkillDescribe === 'string' && s.SkillDescribe.length > 0
+	);
+	if (!idOk)
+		console.warn(
+			'PERINGATAN: /api/id/character tidak berisi teks terjemahan; id diisi salinan en.'
+		);
 
 	await rm(resolve(outDir, 'skills'), { recursive: true, force: true });
 	let warnPlaceholder = 0;
@@ -279,18 +289,23 @@ async function syncCharacters(): Promise<{ chars: GameCharacter[]; idOk: boolean
 				name: need<string>(n.NodeName, `character/${c.id} NodeName`),
 				description: loc(
 					skillText(fillParams(n.AttributesDescription ?? '', params)),
-					idNode && !/_NodeName|_AttributesDescription/.test(idNode.AttributesDescription ?? '_AttributesDescription')
+					idNode &&
+						!/_NodeName|_AttributesDescription/.test(
+							idNode.AttributesDescription ?? '_AttributesDescription'
+						)
 						? skillText(fillParams(idNode.AttributesDescription ?? '', params))
 						: ''
 				)
 			};
 		});
-		if (sequences.length !== 6) console.warn(`PERINGATAN: ${c.slug} punya ${sequences.length} sequence (bukan 6)`);
+		if (sequences.length !== 6)
+			console.warn(`PERINGATAN: ${c.slug} punya ${sequences.length} sequence (bukan 6)`);
 
 		const file: CharacterSkills = { slug: c.slug, skills: out, sequences };
 		await writeJson(`skills/${c.slug}.json`, file);
 	});
-	if (warnPlaceholder) console.warn(`PERINGATAN: ${warnPlaceholder} deskripsi skill masih memuat placeholder {n}`);
+	if (warnPlaceholder)
+		console.warn(`PERINGATAN: ${warnPlaceholder} deskripsi skill masih memuat placeholder {n}`);
 	return { chars, idOk, skillFiles: chars.length };
 }
 
@@ -303,7 +318,10 @@ async function localizeCharacterIcons(chars: GameCharacter[]): Promise<number> {
 	const keep = new Set<string>();
 	await mapPool(chars, async (c) => {
 		const src = await binary(c.icon);
-		const out = await sharp(src).resize({ width: ICON_WIDTH, withoutEnlargement: true }).webp({ quality: 75, effort: 6 }).toBuffer();
+		const out = await sharp(src)
+			.resize({ width: ICON_WIDTH, withoutEnlargement: true })
+			.webp({ quality: 75, effort: 6 })
+			.toBuffer();
 		const name = `${c.slug}.${createHash('sha256').update(out).digest('hex').slice(0, 8)}.webp`;
 		keep.add(name);
 		const file = resolve(iconDir, name);
@@ -327,7 +345,10 @@ async function localizeIcons(kind: string, urls: Iterable<string>): Promise<Map<
 	const map = new Map<string, string>();
 	await mapPool(unique, async (url) => {
 		const src = await binary(url);
-		const out = await sharp(src).resize({ width: SMALL_ICON_WIDTH, withoutEnlargement: true }).webp({ quality: 75, effort: 6 }).toBuffer();
+		const out = await sharp(src)
+			.resize({ width: SMALL_ICON_WIDTH, withoutEnlargement: true })
+			.webp({ quality: 75, effort: 6 })
+			.toBuffer();
 		const stem = kebab(basename(new URL(url).pathname).replace(/\.[^.]+$/, ''));
 		const name = `${stem}.${createHash('sha256').update(out).digest('hex').slice(0, 8)}.webp`;
 		keep.add(name);
@@ -348,8 +369,13 @@ function applyIconMap(items: Array<{ icon?: string }>, map: Map<string, string>)
 async function localizeSkillIcons(): Promise<number> {
 	const dir = resolve(outDir, 'skills');
 	const files = (await readdir(dir)).filter((f) => f.endsWith('.json'));
-	const data = await Promise.all(files.map(async (f) => JSON.parse(await readFile(resolve(dir, f), 'utf8')) as CharacterSkills));
-	const map = await localizeIcons('skills', data.flatMap((d) => d.skills.map((s) => s.icon ?? '')));
+	const data = await Promise.all(
+		files.map(async (f) => JSON.parse(await readFile(resolve(dir, f), 'utf8')) as CharacterSkills)
+	);
+	const map = await localizeIcons(
+		'skills',
+		data.flatMap((d) => d.skills.map((s) => s.icon ?? ''))
+	);
 	await Promise.all(
 		files.map((f, i) => {
 			applyIconMap(data[i].skills, map);
@@ -366,7 +392,8 @@ async function syncWeapons(): Promise<{ weapons: GameWeapon[]; idOk: boolean }> 
 	const items = nonEmpty(list?.weapons, 'weapon');
 	const probe = await api('id', `weapon/${items[0].Id}`);
 	const idOk = typeof probe?.Desc === 'string' && probe.Desc.length > 0;
-	if (!idOk) console.warn('PERINGATAN: /api/id/weapon tidak berisi teks terjemahan; id diisi salinan en.');
+	if (!idOk)
+		console.warn('PERINGATAN: /api/id/weapon tidak berisi teks terjemahan; id diisi salinan en.');
 
 	const weapons = await mapPool(items as any[], async (w): Promise<GameWeapon> => {
 		const d = need<any>(await api('en', `weapon/${w.Id}`), `weapon/${w.Id}`);
@@ -381,7 +408,10 @@ async function syncWeapons(): Promise<{ weapons: GameWeapon[]; idOk: boolean }> 
 		const params = d.DescParams ?? [];
 		const idParams = di?.DescParams ?? params;
 		const r = (n: number) =>
-			loc(renderRefinement(String(d.Desc ?? ''), params, n), di ? renderRefinement(String(di.Desc ?? ''), idParams, n) : '');
+			loc(
+				renderRefinement(String(d.Desc ?? ''), params, n),
+				di ? renderRefinement(String(di.Desc ?? ''), idParams, n) : ''
+			);
 		return {
 			id: w.Id,
 			name: need<string>(w.Name, `weapon ${w.Id} Name`),
@@ -389,20 +419,25 @@ async function syncWeapons(): Promise<{ weapons: GameWeapon[]; idOk: boolean }> 
 			rarity: need<GameWeapon['rarity']>(w.QualityId, `weapon ${w.Id} QualityId`),
 			icon: need<string>(w.Icon, `weapon ${w.Id} Icon`),
 			atk90,
-			secondary: { name: secondaryName(String(p2?.Name ?? ''), !!d.SecondPropId?.IsRatio), value90: sec90 },
+			secondary: {
+				name: secondaryName(String(p2?.Name ?? ''), !!d.SecondPropId?.IsRatio),
+				value90: sec90
+			},
 			passive: {
-					name: String(d.ResonName ?? ''),
-					r1: r(1),
-					r2: r(2),
-					r3: r(3),
-					r4: r(4),
-					r5: r(5),
-					effects: parseWeaponEffects(String(d.Desc ?? ''), params)
-				}
+				name: String(d.ResonName ?? ''),
+				r1: r(1),
+				r2: r(2),
+				r3: r(3),
+				r4: r(4),
+				r5: r(5),
+				effects: parseWeaponEffects(String(d.Desc ?? ''), params)
+			}
 		};
 	});
 	weapons.sort((a, b) => a.name.localeCompare(b.name) || a.id - b.id);
-	for (const w of weapons) if (/\{\d+\}/.test(w.passive.r1.en)) console.warn(`PERINGATAN: placeholder tersisa di ${w.name}`);
+	for (const w of weapons)
+		if (/\{\d+\}/.test(w.passive.r1.en))
+			console.warn(`PERINGATAN: placeholder tersisa di ${w.name}`);
 	return { weapons, idOk };
 }
 
@@ -416,9 +451,12 @@ async function syncSonata(): Promise<{ sets: SonataSet[]; echoes: GameEcho[]; id
 	const idEcho: any[] = idList?.Echo ?? [];
 	const idFetter = new Map<number, string>();
 	for (const e of idEcho)
-		for (const g of e.FetterGroups ?? []) for (const f of g.Fetters ?? []) if (f.EffectDescription) idFetter.set(f.Id, f.EffectDescription);
+		for (const g of e.FetterGroups ?? [])
+			for (const f of g.Fetters ?? [])
+				if (f.EffectDescription) idFetter.set(f.Id, f.EffectDescription);
 	const idOk = idFetter.size > 0;
-	if (!idOk) console.warn('PERINGATAN: /api/id/echo tidak berisi teks terjemahan; id diisi salinan en.');
+	if (!idOk)
+		console.warn('PERINGATAN: /api/id/echo tidak berisi teks terjemahan; id diisi salinan en.');
 
 	const map = new Map<number, SonataSet>();
 	for (const e of echoes) {
@@ -432,7 +470,10 @@ async function syncSonata(): Promise<{ sets: SonataSet[]; echoes: GameEcho[]; id
 					bonuses: (g.Fetters ?? [])
 						.map((f: any) => ({
 							pieces: need<number>(f.Key, `sonata ${g.Id} Key`),
-							text: loc(text(f.EffectDescription), idFetter.has(f.Id) ? text(idFetter.get(f.Id)) : '')
+							text: loc(
+								text(f.EffectDescription),
+								idFetter.has(f.Id) ? text(idFetter.get(f.Id)) : ''
+							)
 						}))
 						.sort((a: any, b: any) => a.pieces - b.pieces),
 					echoIds: []
@@ -455,7 +496,9 @@ async function syncSonata(): Promise<{ sets: SonataSet[]; echoes: GameEcho[]; id
 				name: need<string>(e.Name, `echo ${e.Id} Name`),
 				element: el === 'Physical' ? 'physical' : elementOf(el),
 				icon: String(e.Icon ?? ''),
-				setIds: [...new Set<number>((e.FetterGroups ?? []).map((g: any) => g.Id))].sort((a, b) => a - b)
+				setIds: [...new Set<number>((e.FetterGroups ?? []).map((g: any) => g.Id))].sort(
+					(a, b) => a - b
+				)
 			};
 		})
 		.sort((a: GameEcho, b: GameEcho) => a.name.localeCompare(b.name) || a.id - b.id);
@@ -468,7 +511,8 @@ async function syncSonata(): Promise<{ sets: SonataSet[]; echoes: GameEcho[]; id
 		for (const b of s.bonuses) {
 			const t = renderedSonataText(d.FetterDetails, s.name, b.pieces);
 			if (t) b.text = loc(text(t), null);
-			if (hasPlaceholder(b.text.en)) fail(`sonata ${s.name} (${b.pieces}pc) masih memuat placeholder: ${b.text.en}`);
+			if (hasPlaceholder(b.text.en))
+				fail(`sonata ${s.name} (${b.pieces}pc) masih memuat placeholder: ${b.text.en}`);
 		}
 	});
 	return { sets, echoes: echoList, idOk };
@@ -476,7 +520,12 @@ async function syncSonata(): Promise<{ sets: SonataSet[]; echoes: GameEcho[]; id
 
 // ---------- monsters ----------
 
-const MONSTER_CLASS: Record<number, MonsterClass> = { 1: 'standard', 2: 'elite', 3: 'overlord', 4: 'calamity' };
+const MONSTER_CLASS: Record<number, MonsterClass> = {
+	1: 'standard',
+	2: 'elite',
+	3: 'overlord',
+	4: 'calamity'
+};
 const ELEMENT_BY_ID: Record<number, keyof Resistances> = {
 	0: 'physical',
 	1: 'glacio',
@@ -487,7 +536,10 @@ const ELEMENT_BY_ID: Record<number, keyof Resistances> = {
 	6: 'havoc'
 };
 
-async function syncMonsters(): Promise<{ monsters: GameMonster[]; breakdown: Record<string, number> }> {
+async function syncMonsters(): Promise<{
+	monsters: GameMonster[];
+	breakdown: Record<string, number>;
+}> {
 	const list = await api('en', 'monster');
 	const items = nonEmpty(list?.monsterList, 'monster') as any[];
 	const breakdown: Record<string, number> = {};
@@ -529,7 +581,8 @@ async function syncMonsters(): Promise<{ monsters: GameMonster[]; breakdown: Rec
 	});
 	const monsters = parsed.filter((m): m is GameMonster => m !== null);
 	if (monsters.length === 0) fail('tidak ada monster dengan data resistansi');
-	if (skippedNoStats) console.warn(`PERINGATAN: ${skippedNoStats} monster dilewati karena Properties kosong`);
+	if (skippedNoStats)
+		console.warn(`PERINGATAN: ${skippedNoStats} monster dilewati karena Properties kosong`);
 	monsters.sort((a, b) => a.name.localeCompare(b.name) || a.id - b.id);
 	return { monsters, breakdown };
 }
@@ -557,11 +610,20 @@ async function main() {
 	await writeJson('characters.json', chars);
 	await applyWeaponI18nFromFile(weapons);
 	console.log('-> ikon senjata, sonata, echo');
-	const weaponIcons = await localizeIcons('weapons', weapons.map((w) => w.icon));
+	const weaponIcons = await localizeIcons(
+		'weapons',
+		weapons.map((w) => w.icon)
+	);
 	applyIconMap(weapons, weaponIcons);
-	const sonataIcons = await localizeIcons('sonata', sets.map((s) => s.icon));
+	const sonataIcons = await localizeIcons(
+		'sonata',
+		sets.map((s) => s.icon)
+	);
 	applyIconMap(sets, sonataIcons);
-	const echoIcons = await localizeIcons('echoes', echoes.map((e) => e.icon));
+	const echoIcons = await localizeIcons(
+		'echoes',
+		echoes.map((e) => e.icon)
+	);
 	applyIconMap(echoes, echoIcons);
 	await writeJson('weapons.json', weapons);
 	await writeJson('sonata-sets.json', sets);
@@ -599,7 +661,9 @@ async function main() {
 		const existing: Array<{ slug: string }> = JSON.parse(await readFile(existingFile, 'utf8'));
 		const have = new Set(chars.map((c) => c.slug));
 		const missing = existing.filter((e) => !have.has(e.slug)).map((e) => e.slug);
-		console.log(`Slug di characters.json lama yang tidak ada di data game: ${missing.length ? missing.join(', ') : '(tidak ada)'}`);
+		console.log(
+			`Slug di characters.json lama yang tidak ada di data game: ${missing.length ? missing.join(', ') : '(tidak ada)'}`
+		);
 	}
 
 	console.log('\nRingkasan:');

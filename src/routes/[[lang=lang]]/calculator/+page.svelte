@@ -82,7 +82,8 @@
 
 	const fmt = (n: number) => formatNumber(Math.round(n), { maximumFractionDigits: 0 });
 	const pf = { format: (n: number) => formatNumber(n, { maximumFractionDigits: 2 }) };
-	const fixed = (n: number, d: number) => formatNumber(n, { minimumFractionDigits: d, maximumFractionDigits: d });
+	const fixed = (n: number, d: number) =>
+		formatNumber(n, { minimumFractionDigits: d, maximumFractionDigits: d });
 	const mult = (n: number) => fixed(n, 4);
 	const pct = (n: number) => `${fixed(n * 100, 2)}%`;
 
@@ -148,7 +149,9 @@
 	<div class="share">
 		<button class="btn" type="button" onclick={copyLink}>{t('calc.page.copyLink')}</button>
 		<span class="copy-status" class:failed={copyStatus === 'failed'} role="status">
-			{#if copyStatus === 'copied'}{t('calc.page.linkCopied')}{:else if copyStatus === 'failed'}{t('calc.page.copyFailed')}{/if}
+			{#if copyStatus === 'copied'}{t('calc.page.linkCopied')}{:else if copyStatus === 'failed'}{t(
+					'calc.page.copyFailed'
+				)}{/if}
 		</span>
 	</div>
 </div>
@@ -162,7 +165,9 @@
 		</div>
 		<div class="hero">{fmt(r.avgDamage)}</div>
 		{#if c.weapon && c.wc.active}
-			<p class="weapon-note">{t('calc.result.weaponNote', { weapon: c.weapon.name, refine: c.refine })}</p>
+			<p class="weapon-note">
+				{t('calc.result.weaponNote', { weapon: c.weapon.name, refine: c.refine })}
+			</p>
 		{/if}
 		<div class="pair">
 			<div>
@@ -186,22 +191,42 @@
 						<tr><th>{t('calc.result.poolBonus')}</th><td class="num">×{mult(r.bonusPool)}</td></tr>
 						<tr><th>Amplify</th><td class="num">×{mult(r.amplifyMultiplier)}</td></tr>
 						<tr><th>Special DMG</th><td class="num">×{mult(r.specialMultiplier)}</td></tr>
-						<tr><th>{t('calc.result.enemyDefBase')}</th><td class="num">{fixed(r.enemyDef, 2)}</td></tr>
-						<tr><th>{t('calc.result.enemyDefModified')}</th><td class="num">{fixed(r.modifiedDef, 2)}</td></tr>
-						<tr><th>{t('calc.result.attackerTerm')}</th><td class="num">{r.attackerDefTerm}</td></tr>
+						<tr>
+							<th>{t('calc.result.enemyDefBase')}</th><td class="num">{fixed(r.enemyDef, 2)}</td>
+						</tr>
+						<tr>
+							<th>{t('calc.result.enemyDefModified')}</th><td class="num">
+								{fixed(r.modifiedDef, 2)}
+							</td>
+						</tr>
+						<tr>
+							<th>{t('calc.result.attackerTerm')}</th><td class="num">{r.attackerDefTerm}</td>
+						</tr>
 						<tr><th>DEF%</th><td class="num">×{mult(r.defFactor)} ({pct(r.defFactor)})</td></tr>
-						<tr><th>{t('calc.result.effectiveRes')}</th><td class="num">{pct(r.effectiveRes)}</td></tr>
+						<tr>
+							<th>{t('calc.result.effectiveRes')}</th><td class="num">{pct(r.effectiveRes)}</td>
+						</tr>
 						<tr><th>{t('calc.result.resFactor')}</th><td class="num">×{mult(r.resFactor)}</td></tr>
-						<tr><th>{t('calc.result.critMult')}</th><td class="num">×{mult(r.critMultiplier)}</td></tr>
-						<tr><th>{t('calc.result.nonCritMult')}</th><td class="num">×{mult(r.nonCritMultiplier)}</td></tr>
-						<tr><th>{t('calc.result.avgMult')}</th><td class="num">×{mult(r.avgCritMultiplier)}</td></tr>
+						<tr>
+							<th>{t('calc.result.critMult')}</th><td class="num">×{mult(r.critMultiplier)}</td>
+						</tr>
+						<tr>
+							<th>{t('calc.result.nonCritMult')}</th><td class="num">
+								×{mult(r.nonCritMultiplier)}
+							</td>
+						</tr>
+						<tr>
+							<th>{t('calc.result.avgMult')}</th><td class="num">×{mult(r.avgCritMultiplier)}</td>
+						</tr>
 						{#if c.weapon && c.wc.active}
 							<tr>
 								<th>{t('calc.result.fromWeapon', { weapon: c.weapon.name, refine: c.refine })}</th>
 								<td class="num weapon-rows">
 									{#each c.wc.effects.filter((e) => e.contributes) as e (e.index)}
 										<span>
-											{e.effect.stat === 'atkPct' || e.effect.stat === 'hpPct' || e.effect.stat === 'defPct'
+											{e.effect.stat === 'atkPct' ||
+											e.effect.stat === 'hpPct' ||
+											e.effect.stat === 'defPct'
 												? `+${fmt(e.flat)} ${effectStatLabel(e.effect, t)}`
 												: `+${pf.format(e.valuePct)}% ${effectStatLabel(e.effect, t)}`}
 										</span>
@@ -304,7 +329,9 @@
 				<tbody>
 					{#each classifications as row, i (i)}
 						<tr>
-							{#each row as cell, j (j)}<td>{typeof cell === 'string' ? cell : t(cell.key)}</td>{/each}
+							{#each row as cell, j (j)}<td>
+									{typeof cell === 'string' ? cell : t(cell.key)}
+								</td>{/each}
 						</tr>
 					{/each}
 				</tbody>

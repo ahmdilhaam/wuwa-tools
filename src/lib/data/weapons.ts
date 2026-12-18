@@ -11,7 +11,10 @@ export const weapons: Weapon[] = [
 			id: 'Secondary CDmg membuatnya kuat untuk DPS yang bergantung pada crit.',
 			en: 'CDmg secondary stat makes it strong for crit-scaling DPS.'
 		},
-		correction: { id: 'Sumber menulis Sword; dikoreksi menjadi Pistols.', en: 'The source says Sword; corrected to Pistols.' }
+		correction: {
+			id: 'Sumber menulis Sword; dikoreksi menjadi Pistols.',
+			en: 'The source says Sword; corrected to Pistols.'
+		}
 	},
 	{ name: 'Red Spring', type: 'Sword', stats: 'ATK 587, CR 24.3%', users: ['Camellya (BiS sig)'] },
 	{
@@ -24,9 +27,24 @@ export const weapons: Weapon[] = [
 			en: 'With this weapon Jinhsi uses 1× Spectro DMG + 1× ATK% on 3-cost echoes.'
 		}
 	},
-	{ name: 'Verdant Summit', type: 'Broadblade', stats: 'ATK 587, CDmg 48.6%', users: ['Jiyan (BiS sig)'] },
-	{ name: 'Wildfire Mark', type: 'Pistols', stats: 'ATK 587, CDmg 48.6%', users: ['Lupa (BiS sig)'] },
-	{ name: 'Forged Dwarf Star', type: 'Pistols', stats: 'ATK 500, CR 36%', users: ['Denia (BiS sig)'] },
+	{
+		name: 'Verdant Summit',
+		type: 'Broadblade',
+		stats: 'ATK 587, CDmg 48.6%',
+		users: ['Jiyan (BiS sig)']
+	},
+	{
+		name: 'Wildfire Mark',
+		type: 'Pistols',
+		stats: 'ATK 587, CDmg 48.6%',
+		users: ['Lupa (BiS sig)']
+	},
+	{
+		name: 'Forged Dwarf Star',
+		type: 'Pistols',
+		stats: 'ATK 500, CR 36%',
+		users: ['Denia (BiS sig)']
+	},
 	{
 		name: 'Unflickering Valor',
 		// Correction: the source says (Rectifier); Brant wields a sword, so Sword.
@@ -42,7 +60,12 @@ export const weapons: Weapon[] = [
 			en: 'The source says Rectifier; corrected to Sword (Brant uses swords).'
 		}
 	},
-	{ name: 'Everbright Polestar', type: 'Rectifier', users: ['Aemeath (BiS sig)'], notes: { id: 'Stat belum dicatat di sumber.', en: 'Stats are not recorded in the source yet.' } }
+	{
+		name: 'Everbright Polestar',
+		type: 'Rectifier',
+		users: ['Aemeath (BiS sig)'],
+		notes: { id: 'Stat belum dicatat di sumber.', en: 'Stats are not recorded in the source yet.' }
+	}
 ];
 
 export const weaponNotes: LocalizedText[] = [

@@ -18,7 +18,7 @@ export interface WeaponBuildInput {
 	weaponToggles: Record<number, WeaponToggle>;
 }
 
-export type EffectKind = 'permanent' | 'text' | 'toggle';
+type EffectKind = 'permanent' | 'text' | 'toggle';
 
 export interface EffectResult {
 	index: number;
@@ -54,7 +54,7 @@ export interface WeaponContribution {
 	active: boolean;
 }
 
-export const emptyContribution = (): WeaponContribution => ({
+const emptyContribution = (): WeaponContribution => ({
 	scalingStat: 0,
 	critRatePct: 0,
 	critDmgPct: 0,
@@ -66,14 +66,18 @@ export const emptyContribution = (): WeaponContribution => ({
 	active: false
 });
 
-export const clampRefine = (r: number): number => Math.min(Math.max(Math.round(Number.isFinite(r) ? r : 1), 1), 5);
+export const clampRefine = (r: number): number =>
+	Math.min(Math.max(Math.round(Number.isFinite(r) ? r : 1), 1), 5);
 
 export function defaultToggle(effect: WeaponEffect): WeaponToggle {
 	return { on: false, stacks: effect.maxStacks && effect.maxStacks > 1 ? effect.maxStacks : 1 };
 }
 
 /** Does the effect scope match this hit? null/all always match, elements match the build element, anything else is a DMG type. */
-export function scopeMatches(scope: WeaponEffect['scope'], build: Pick<WeaponBuildInput, 'element' | 'damageType'>): boolean {
+export function scopeMatches(
+	scope: WeaponEffect['scope'],
+	build: Pick<WeaponBuildInput, 'element' | 'damageType'>
+): boolean {
 	if (scope === null || scope === 'all') return true;
 	return scope === build.element || scope === build.damageType;
 }
@@ -95,10 +99,14 @@ export function weaponContribution(
 
 	weapon.passive.effects.forEach((effect, index) => {
 		const toggle = build.weaponToggles[index] ?? defaultToggle(effect);
-		const kind: EffectKind = effect.stat === 'other' ? 'text' : effect.triggered ? 'toggle' : 'permanent';
+		const kind: EffectKind =
+			effect.stat === 'other' ? 'text' : effect.triggered ? 'toggle' : 'permanent';
 		const multi = !!effect.maxStacks && effect.maxStacks > 1;
-		const stacks = multi ? Math.min(Math.max(Math.round(toggle.stacks) || 1, 1), effect.maxStacks as number) : 1;
-		const valuePct = (effect.values[refine - 1] ?? effect.values[effect.values.length - 1] ?? 0) * stacks;
+		const stacks = multi
+			? Math.min(Math.max(Math.round(toggle.stacks) || 1, 1), effect.maxStacks as number)
+			: 1;
+		const valuePct =
+			(effect.values[refine - 1] ?? effect.values[effect.values.length - 1] ?? 0) * stacks;
 		const r: EffectResult = {
 			index,
 			effect,
@@ -131,7 +139,12 @@ export function weaponContribution(
 				r.applies = false;
 				r.reason = { key: 'calc.weapon.reasonNeedCharacter' };
 			} else {
-				const base = s === 'atkPct' ? character.base.atk + weapon.atk90 : s === 'hpPct' ? character.base.hp : character.base.def;
+				const base =
+					s === 'atkPct'
+						? character.base.atk + weapon.atk90
+						: s === 'hpPct'
+							? character.base.hp
+							: character.base.def;
 				r.flat = (base * valuePct) / 100;
 			}
 		} else if (!scopeMatches(effect.scope, build)) {
@@ -188,7 +201,7 @@ const scopeLabels: Record<string, string> = {
 	havoc: 'Havoc'
 };
 
-export const scopeLabel = (scope: WeaponEffect['scope'], tr: Translate): string =>
+const scopeLabel = (scope: WeaponEffect['scope'], tr: Translate): string =>
 	scope === 'all' ? tr('calc.weapon.allScope') : scope ? (scopeLabels[scope] ?? scope) : '';
 
 /** Effect stat name for display, e.g. "Heavy Attack DMG Bonus" or "Amplify Echo Skill". */
@@ -221,8 +234,13 @@ export function effectStatLabel(e: WeaponEffect, tr: Translate): string {
 }
 
 /** Summary of one effect's contribution, e.g. "+48% Heavy Attack DMG Bonus" or "+180 ATK". */
-export function effectAmountLabel(r: EffectResult, fmt: (n: number) => string, tr: Translate): string {
+export function effectAmountLabel(
+	r: EffectResult,
+	fmt: (n: number) => string,
+	tr: Translate
+): string {
 	const s = r.effect.stat;
-	if (s === 'atkPct' || s === 'hpPct' || s === 'defPct') return `+${fmt(r.flat)} ${effectStatLabel(r.effect, tr)} (+${fmt(r.valuePct)}%)`;
+	if (s === 'atkPct' || s === 'hpPct' || s === 'defPct')
+		return `+${fmt(r.flat)} ${effectStatLabel(r.effect, tr)} (+${fmt(r.valuePct)}%)`;
 	return `+${fmt(r.valuePct)}% ${effectStatLabel(r.effect, tr)}`;
 }

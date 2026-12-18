@@ -27,7 +27,14 @@
 	{#if failed}
 		<span class="ph" aria-label={name} role="img">{initials}</span>
 	{:else}
-		<img {src} alt={name} loading="lazy" width={size ?? 256} height={size ?? 256} onerror={() => (failed = true)} />
+		<img
+			{src}
+			alt={name}
+			loading="lazy"
+			width={size ?? 256}
+			height={size ?? 256}
+			onerror={() => (failed = true)}
+		/>
 	{/if}
 </span>
 

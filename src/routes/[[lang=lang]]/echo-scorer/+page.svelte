@@ -14,14 +14,20 @@
 	import IconSelect, { type IconOption } from '#lib/ui/IconSelect.svelte';
 
 	type Row = { key: SubstatKey | ''; value: string };
-	const emptyRows = (): Row[] => Array.from({ length: maxSubstats }, () => ({ key: '', value: '' }));
+	const emptyRows = (): Row[] =>
+		Array.from({ length: maxSubstats }, () => ({ key: '', value: '' }));
 
 	let slug = $state('');
 	let rows = $state<Row[]>(emptyRows());
 
 	const characterOptions = $derived<IconOption[]>([
 		{ value: '', label: t('echo.generic') },
-		...characterViews.map((v) => ({ value: v.game.slug, label: v.game.name, icon: v.game.icon, rarity: v.game.rarity }))
+		...characterViews.map((v) => ({
+			value: v.game.slug,
+			label: v.game.name,
+			icon: v.game.icon,
+			rarity: v.game.rarity
+		}))
 	]);
 
 	const view = $derived(characterViews.find((v) => v.game.slug === slug));
@@ -35,21 +41,26 @@
 	);
 
 	const filled = $derived<EchoSubstat[]>(
-		rows.filter((r) => r.key && r.value !== '').map((r) => ({ key: r.key as SubstatKey, value: Number(r.value) }))
+		rows
+			.filter((r) => r.key && r.value !== '')
+			.map((r) => ({ key: r.key as SubstatKey, value: Number(r.value) }))
 	);
 	const result = $derived(scoreEcho(filled, priority));
 	const hasConditional = $derived(priority.some((p) => p.conditional));
 
 	const fmt = (key: SubstatKey, value: number) =>
-		formatNumber(value, { maximumFractionDigits: 1, minimumFractionDigits: substatDef(key).percent ? 1 : 0 }) +
-		(substatDef(key).percent ? '%' : '');
+		formatNumber(value, {
+			maximumFractionDigits: 1,
+			minimumFractionDigits: substatDef(key).percent ? 1 : 0
+		}) + (substatDef(key).percent ? '%' : '');
 	const pct = (n: number) => formatNumber(n, { maximumFractionDigits: 0 }) + '%';
 
 	function onStat(row: Row) {
 		row.value = '';
 	}
 	// A stat cannot appear twice on the same echo.
-	const takenElsewhere = (i: number, key: SubstatKey) => rows.some((r, j) => j !== i && r.key === key);
+	const takenElsewhere = (i: number, key: SubstatKey) =>
+		rows.some((r, j) => j !== i && r.key === key);
 </script>
 
 <svelte:head>
@@ -75,15 +86,17 @@
 				{#each groups as g, i (i)}
 					<li>
 						{#each g as p (p.key)}
-							<span class="chip" class:cond={p.conditional}
-								>{substatDef(p.key).label}<small>×{formatNumber(p.weight)}</small></span
-							>
+							<span class="chip" class:cond={p.conditional}>
+								{substatDef(p.key).label}<small>×{formatNumber(p.weight)}</small>
+							</span>
 						{/each}
 					</li>
 				{/each}
 			</ol>
 			<p class="hint">
-				{#if !slug}{t('echo.priorityGeneric')}{:else if !view?.build?.substats?.value}{t('echo.noBuild')}{:else}{priorityText}{/if}
+				{#if !slug}{t('echo.priorityGeneric')}{:else if !view?.build?.substats?.value}{t(
+						'echo.noBuild'
+					)}{:else}{priorityText}{/if}
 			</p>
 		</div>
 
@@ -113,7 +126,9 @@
 					</label>
 				</div>
 			{/each}
-			<button type="button" class="btn" onclick={() => (rows = emptyRows())}>{t('echo.reset')}</button>
+			<button type="button" class="btn" onclick={() => (rows = emptyRows())}>
+				{t('echo.reset')}
+			</button>
 		</fieldset>
 	</section>
 
@@ -125,7 +140,10 @@
 			<div class="headline">
 				<span class="grade g-{result.grade}">{result.grade}</span>
 				<div>
-					<div class="score">{t('echo.score')} <strong>{formatNumber(result.score, { maximumFractionDigits: 1 })}</strong> / 100</div>
+					<div class="score">
+						{t('echo.score')}
+						<strong>{formatNumber(result.score, { maximumFractionDigits: 1 })}</strong> / 100
+					</div>
 					<p class="verdict">{t(`echo.verdict.${result.grade}`)}</p>
 				</div>
 			</div>
@@ -148,7 +166,9 @@
 									{#if s.weight === 0}<span class="hint">{t('echo.unused')}</span>{/if}
 								</td>
 								<td>
-									<div class="bar" aria-hidden="true"><span style:width="{s.quality * 100}%"></span></div>
+									<div class="bar" aria-hidden="true">
+										<span style:width="{s.quality * 100}%"></span>
+									</div>
 									<span class="hint">{pct(s.quality * 100)}</span>
 								</td>
 								<td class="num">{formatNumber(s.weight)}</td>

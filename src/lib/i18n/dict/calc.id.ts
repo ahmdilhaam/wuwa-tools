@@ -3,7 +3,8 @@ export const calc_id = {
 	page: {
 		title: 'Kalkulator damage',
 		metaTitle: 'Kalkulator damage - WuWa Tools',
-		intro: 'Hitung damage satu hit dari skill, stat, dan musuh. Hasil diperbarui otomatis saat input berubah.',
+		intro:
+			'Hitung damage satu hit dari skill, stat, dan musuh. Hasil diperbarui otomatis saat input berubah.',
 		modeLabel: 'Mode kalkulator',
 		modeSingle: 'Satu hit',
 		modeCompare: 'Bandingkan build',
@@ -92,7 +93,8 @@ export const calc_id = {
 		eleDmg: 'Ele DMG (%)',
 		eleDmgHint: 'Bonus DMG elemen dari halaman atribut, mis. Aero DMG Bonus.',
 		damageType: 'Tipe DMG',
-		damageTypeHint: 'Jenis damage hit ini. Tidak selalu sama dengan nama skill; cek tabel klasifikasi.',
+		damageTypeHint:
+			'Jenis damage hit ini. Tidak selalu sama dengan nama skill; cek tabel klasifikasi.',
 		typeDmg: 'Tipe DMG (%)',
 		typeDmgHint: 'Bonus untuk jenis damage itu, mis. Resonance Skill DMG Bonus.',
 		generalDmg: 'General DMG (%)',
@@ -115,7 +117,8 @@ export const calc_id = {
 		enemyLevelHint: 'Makin tinggi level musuh, makin besar DEF-nya.',
 		baseRes: 'RES dasar (%)',
 		baseResAuto: 'RES dasar (%), otomatis',
-		baseResHint: 'Resistansi musuh terhadap elemen ini. Umumnya 10%, atau 40% untuk elemen yang sama.',
+		baseResHint:
+			'Resistansi musuh terhadap elemen ini. Umumnya 10%, atau 40% untuk elemen yang sama.',
 		defReduction: 'DEF Reduction (%)',
 		defReductionHint: 'Debuff yang menurunkan DEF musuh.',
 		defIgnore: 'DEF Ignore (%)',
@@ -160,7 +163,8 @@ export const calc_id = {
 		r2Text:
 			'Halaman atribut in-game sudah mencakup pasif senjata, inherent skill permanen, dan bonus 2pc echo set. Jangan ditambahkan lagi. Tambahkan terpisah hanya buff yang terpicu saat tempur (mis. 5pc on-field, stack Searing Feather).',
 		r3Title: 'Rule 3: RES dasar musuh',
-		r3Text: 'RES dasar 10% untuk semua elemen dan 40% untuk elemen milik musuh itu sendiri. Jangan pernah mengasumsikan 0%.',
+		r3Text:
+			'RES dasar 10% untuk semua elemen dan 40% untuk elemen milik musuh itu sendiri. Jangan pernah mengasumsikan 0%.',
 		r4Title: 'Rule 4: DEF Ignore',
 		r4Text:
 			'DEF Ignore mengurangi DEF musuh sebelum rumus, bukan kontribusi level penyerang. DEF Reduction (debuff pada musuh) diterapkan lebih dulu daripada DEF Ignore.',

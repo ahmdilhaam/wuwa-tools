@@ -49,11 +49,11 @@ export interface DamageBreakdown {
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 const safe = (v: number) => (Number.isFinite(v) ? v : 0);
 
-export function baseDamage(atk: number, mv: number, flat: number): number {
+function baseDamage(atk: number, mv: number, flat: number): number {
 	return (atk * mv) / 100 + flat;
 }
 
-export function enemyBaseDef(enemyLevel: number): number {
+function enemyBaseDef(enemyLevel: number): number {
 	return 792 + 8 * enemyLevel;
 }
 

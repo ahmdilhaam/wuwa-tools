@@ -14,7 +14,11 @@ export interface ShareState {
 }
 
 type NumKey = {
-	[K in keyof BuildState]: BuildState[K] extends NumField ? (NumField extends BuildState[K] ? K : never) : never;
+	[K in keyof BuildState]: BuildState[K] extends NumField
+		? NumField extends BuildState[K]
+			? K
+			: never
+		: never;
 }[keyof BuildState];
 
 /** Free numeric fields (may be empty). */
@@ -166,5 +170,10 @@ export function decodeShare(search: string | URLSearchParams): ShareState {
 			buildB: decodeBuild(at('b.'))
 		};
 	}
-	return { mode: 'single', single: decodeBuild(at('')), buildA: defaultBuild(), buildB: defaultBuild() };
+	return {
+		mode: 'single',
+		single: decodeBuild(at('')),
+		buildA: defaultBuild(),
+		buildB: defaultBuild()
+	};
 }

@@ -14,15 +14,25 @@
 	const skills = $derived(data.skills);
 
 	// Order of skill types shown; other types follow in source order.
-	const typeOrder = ['Normal Attack', 'Resonance Skill', 'Resonance Liberation', 'Forte Circuit', 'Intro Skill', 'Outro Skill', 'Inherent Skill', 'Tune Break'];
+	const typeOrder = [
+		'Normal Attack',
+		'Resonance Skill',
+		'Resonance Liberation',
+		'Forte Circuit',
+		'Intro Skill',
+		'Outro Skill',
+		'Inherent Skill',
+		'Tune Break'
+	];
 	const grouped = $derived.by(() => {
+		// eslint-disable-next-line svelte/prefer-svelte-reactivity -- local to this derivation, never mutated afterwards
 		const map = new Map<string, NonNullable<typeof skills>['skills']>();
 		for (const sk of skills?.skills ?? []) {
 			if (!map.has(sk.type)) map.set(sk.type, []);
 			map.get(sk.type)!.push(sk);
 		}
 		return [...map.entries()].sort(
-			([a], [b]) => (typeOrder.indexOf(a) + 100) % 100 - (typeOrder.indexOf(b) + 100) % 100
+			([a], [b]) => ((typeOrder.indexOf(a) + 100) % 100) - ((typeOrder.indexOf(b) + 100) % 100)
 		);
 	});
 
@@ -59,8 +69,11 @@
 	};
 	// The button label always offers the language that is not currently shown.
 	const toggleLabel = (showOther: boolean) =>
-		(getLocale() === 'en') !== showOther ? t('library.toggle.showTranslation') : t('library.toggle.showOriginal');
-	const hasTranslation = (list: { description: Localized }[]) => list.some((x) => x.description.id && x.description.id !== x.description.en);
+		(getLocale() === 'en') !== showOther
+			? t('library.toggle.showTranslation')
+			: t('library.toggle.showOriginal');
+	const hasTranslation = (list: { description: Localized }[]) =>
+		list.some((x) => x.description.id && x.description.id !== x.description.en);
 	let showOtherSkill = $state(false);
 	let showOtherSeq = $state(false);
 	const skillsTranslated = $derived(hasTranslation(skills?.skills ?? []));
@@ -90,18 +103,25 @@
 	};
 	const select = (id: Tab) => {
 		selected = id;
-		goto(id === 'build' ? location.pathname + location.search : `#${id}`, { shallow: true, replace: true });
+		goto(id === 'build' ? location.pathname + location.search : `#${id}`, {
+			shallow: true,
+			replace: true
+		});
 	};
 	onMount(readHash);
 	// Left/right arrows, Home, End move between tabs per the WAI-ARIA tabs pattern.
 	const onTabKey = (e: KeyboardEvent) => {
 		const i = tabs.findIndex((x) => x.id === active);
 		const next =
-			e.key === 'ArrowRight' ? (i + 1) % tabs.length
-			: e.key === 'ArrowLeft' ? (i - 1 + tabs.length) % tabs.length
-			: e.key === 'Home' ? 0
-			: e.key === 'End' ? tabs.length - 1
-			: -1;
+			e.key === 'ArrowRight'
+				? (i + 1) % tabs.length
+				: e.key === 'ArrowLeft'
+					? (i - 1 + tabs.length) % tabs.length
+					: e.key === 'Home'
+						? 0
+						: e.key === 'End'
+							? tabs.length - 1
+							: -1;
 		if (next < 0) return;
 		e.preventDefault();
 		select(tabs[next].id);
@@ -119,9 +139,17 @@
 
 <header class="panel-cut head" style="--c: var(--el-{game.element})">
 	<svg class="wave" viewBox="0 0 400 120" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">
-		<path d="M0 60.0 L2 60.0 L4 60.0 L6 60.0 L8 60.0 L10 60.0 L12 60.0 L14 60.0 L16 60.0 L18 60.0 L20 60.0 L22 60.0 L24 60.0 L26 60.0 L28 60.0 L30 60.0 L32 60.0 L34 60.0 L36 60.0 L38 60.0 L40 60.0 L42 60.0 L44 60.0 L46 60.0 L48 60.0 L50 60.0 L52 60.0 L54 60.0 L56 60.0 L58 60.0 L60 60.0 L62 60.0 L64 60.0 L66 60.0 L68 60.0 L70 60.0 L72 60.0 L74 60.0 L76 60.0 L78 60.0 L80 60.0 L82 59.3 L84 57.3 L86 54.2 L88 50.5 L90 46.5 L92 42.7 L94 39.4 L96 36.9 L98 35.6 L100 35.6 L102 36.9 L104 39.7 L106 43.6 L108 48.5 L110 54.1 L112 60.0 L114 66.0 L116 71.6 L118 76.5 L120 80.6 L122 83.6 L124 85.6 L126 86.5 L128 86.3 L130 85.2 L132 83.2 L134 80.3 L136 76.9 L138 72.9 L140 68.7 L142 64.3 L144 60.0 L146 55.9 L148 52.1 L150 48.9 L152 46.2 L154 44.2 L156 42.8 L158 42.2 L160 42.3 L162 43.1 L164 44.5 L166 46.4 L168 48.7 L170 51.3 L172 54.2 L174 57.1 L176 60.0 L178 62.8 L180 65.3 L182 67.5 L184 69.3 L186 70.6 L188 71.5 L190 71.9 L192 71.8 L194 71.3 L196 70.4 L198 69.1 L200 67.6 L202 65.8 L204 63.9 L206 61.9 L208 60.0 L210 58.2 L212 56.5 L214 55.0 L216 53.8 L218 52.9 L220 52.3 L222 52.0 L224 52.1 L226 52.4 L228 53.0 L230 53.9 L232 54.9 L234 56.1 L236 57.4 L238 58.7 L240 60.0 L242 61.2 L244 62.4 L246 63.3 L248 64.2 L250 64.8 L252 65.2 L254 65.3 L256 65.3 L258 65.1 L260 64.7 L262 64.1 L264 63.4 L266 62.6 L268 61.8 L270 60.9 L272 60.0 L274 59.2 L276 58.4 L278 57.8 L280 57.2 L282 56.8 L284 56.5 L286 56.4 L288 56.4 L290 56.6 L292 56.9 L294 57.2 L296 57.7 L298 58.3 L300 58.8 L302 59.4 L304 60.0 L306 60.6 L308 61.1 L310 61.5 L312 61.9 L314 62.1 L316 62.3 L318 62.4 L320 62.4 L322 62.3 L324 62.1 L326 61.8 L328 61.5 L330 61.2 L332 60.8 L334 60.4 L336 60.0 L338 59.6 L340 59.3 L342 59.0 L344 58.7 L346 58.6 L348 58.4 L350 58.4 L352 58.4 L354 58.5 L356 58.6 L358 58.8 L360 59.0 L362 59.2 L364 59.5 L366 59.7 L368 60.0 L370 60.2 L372 60.5 L374 60.7 L376 60.8 L378 61.0 L380 61.0 L382 61.1 L384 61.1 L386 61.0 L388 60.9 L390 60.8 L392 60.7 L394 60.5 L396 60.4 L398 60.2 L400 60.0" />
+		<path
+			d="M0 60.0 L2 60.0 L4 60.0 L6 60.0 L8 60.0 L10 60.0 L12 60.0 L14 60.0 L16 60.0 L18 60.0 L20 60.0 L22 60.0 L24 60.0 L26 60.0 L28 60.0 L30 60.0 L32 60.0 L34 60.0 L36 60.0 L38 60.0 L40 60.0 L42 60.0 L44 60.0 L46 60.0 L48 60.0 L50 60.0 L52 60.0 L54 60.0 L56 60.0 L58 60.0 L60 60.0 L62 60.0 L64 60.0 L66 60.0 L68 60.0 L70 60.0 L72 60.0 L74 60.0 L76 60.0 L78 60.0 L80 60.0 L82 59.3 L84 57.3 L86 54.2 L88 50.5 L90 46.5 L92 42.7 L94 39.4 L96 36.9 L98 35.6 L100 35.6 L102 36.9 L104 39.7 L106 43.6 L108 48.5 L110 54.1 L112 60.0 L114 66.0 L116 71.6 L118 76.5 L120 80.6 L122 83.6 L124 85.6 L126 86.5 L128 86.3 L130 85.2 L132 83.2 L134 80.3 L136 76.9 L138 72.9 L140 68.7 L142 64.3 L144 60.0 L146 55.9 L148 52.1 L150 48.9 L152 46.2 L154 44.2 L156 42.8 L158 42.2 L160 42.3 L162 43.1 L164 44.5 L166 46.4 L168 48.7 L170 51.3 L172 54.2 L174 57.1 L176 60.0 L178 62.8 L180 65.3 L182 67.5 L184 69.3 L186 70.6 L188 71.5 L190 71.9 L192 71.8 L194 71.3 L196 70.4 L198 69.1 L200 67.6 L202 65.8 L204 63.9 L206 61.9 L208 60.0 L210 58.2 L212 56.5 L214 55.0 L216 53.8 L218 52.9 L220 52.3 L222 52.0 L224 52.1 L226 52.4 L228 53.0 L230 53.9 L232 54.9 L234 56.1 L236 57.4 L238 58.7 L240 60.0 L242 61.2 L244 62.4 L246 63.3 L248 64.2 L250 64.8 L252 65.2 L254 65.3 L256 65.3 L258 65.1 L260 64.7 L262 64.1 L264 63.4 L266 62.6 L268 61.8 L270 60.9 L272 60.0 L274 59.2 L276 58.4 L278 57.8 L280 57.2 L282 56.8 L284 56.5 L286 56.4 L288 56.4 L290 56.6 L292 56.9 L294 57.2 L296 57.7 L298 58.3 L300 58.8 L302 59.4 L304 60.0 L306 60.6 L308 61.1 L310 61.5 L312 61.9 L314 62.1 L316 62.3 L318 62.4 L320 62.4 L322 62.3 L324 62.1 L326 61.8 L328 61.5 L330 61.2 L332 60.8 L334 60.4 L336 60.0 L338 59.6 L340 59.3 L342 59.0 L344 58.7 L346 58.6 L348 58.4 L350 58.4 L352 58.4 L354 58.5 L356 58.6 L358 58.8 L360 59.0 L362 59.2 L364 59.5 L366 59.7 L368 60.0 L370 60.2 L372 60.5 L374 60.7 L376 60.8 L378 61.0 L380 61.0 L382 61.1 L384 61.1 L386 61.0 L388 60.9 L390 60.8 L392 60.7 L394 60.5 L396 60.4 L398 60.2 L400 60.0"
+		/>
 	</svg>
-	<Portrait src={game.icon} name={game.name} element={game.element} rarity={game.rarity} size={132} />
+	<Portrait
+		src={game.icon}
+		name={game.name}
+		element={game.element}
+		rarity={game.rarity}
+		size={132}
+	/>
 	<div class="info">
 		<h1>{game.name}</h1>
 		<div class="chips">
@@ -144,12 +172,21 @@
 			aria-controls="panel-{tab.id}"
 			tabindex={active === tab.id ? 0 : -1}
 			onclick={() => select(tab.id)}
-			onkeydown={onTabKey}>{tab.label}</button
+			onkeydown={onTabKey}
 		>
+			{tab.label}
+		</button>
 	{/each}
 </div>
 
-<div id="panel-build" class="block" role="tabpanel" tabindex="0" aria-labelledby="tab-build" hidden={active !== 'build'}>
+<div
+	id="panel-build"
+	class="block"
+	role="tabpanel"
+	tabindex="0"
+	aria-labelledby="tab-build"
+	hidden={active !== 'build'}
+>
 	{#if !c}
 		<p class="notice">{t('library.detail.noBuildNotice')}</p>
 	{:else}
@@ -159,6 +196,7 @@
 				<section class="sec">
 					<h3>{title}</h3>
 					<p class="label muted">{s.label}</p>
+					<!-- eslint-disable svelte/no-at-html-tags -- inlineMd() HTML-escapes first, then allows only **bold** -->
 					{#if s.value}<p>{@html inlineMd(s.value)}</p>{/if}
 					{#if s.items.length}
 						<ul>
@@ -172,9 +210,21 @@
 </div>
 
 {#if skills}
-	<div id="panel-skill" class="block" role="tabpanel" tabindex="0" aria-labelledby="tab-skill" hidden={active !== 'skill'}>
+	<div
+		id="panel-skill"
+		class="block"
+		role="tabpanel"
+		tabindex="0"
+		aria-labelledby="tab-skill"
+		hidden={active !== 'skill'}
+	>
 		{#if skillsTranslated}
-			<button type="button" class="toggle" aria-pressed={showOtherSkill} onclick={() => (showOtherSkill = !showOtherSkill)}>
+			<button
+				type="button"
+				class="toggle"
+				aria-pressed={showOtherSkill}
+				onclick={() => (showOtherSkill = !showOtherSkill)}
+			>
 				{toggleLabel(showOtherSkill)}
 			</button>
 		{:else if getLocale() === 'id'}
@@ -188,7 +238,9 @@
 						<strong>{sk.name}</strong>
 						<details>
 							<summary>{t('library.detail.description')}</summary>
-							{#each paragraphs(sk.description, showOtherSkill) as para, k (k)}<p class="desc">{para}</p>{/each}
+							{#each paragraphs(sk.description, showOtherSkill) as para, k (k)}<p class="desc">
+									{para}
+								</p>{/each}
 						</details>
 					</div>
 				{/each}
@@ -196,7 +248,14 @@
 		{/each}
 	</div>
 
-	<div id="panel-mv" class="block" role="tabpanel" tabindex="0" aria-labelledby="tab-mv" hidden={active !== 'mv'}>
+	<div
+		id="panel-mv"
+		class="block"
+		role="tabpanel"
+		tabindex="0"
+		aria-labelledby="tab-mv"
+		hidden={active !== 'mv'}
+	>
 		<div class="levels">
 			<span class="muted" id="lvl-label">{t('library.detail.skillLevel')}</span>
 			<div class="segmented" role="group" aria-labelledby="lvl-label">
@@ -211,12 +270,20 @@
 				<div class="table-wrap">
 					<table>
 						<thead>
-							<tr><th>{t('library.detail.mv.damageType')}</th><th>{t('library.detail.mv.scaling')}</th><th>{t('library.detail.mv.kind')}</th><th class="num">{t('library.detail.mv.column', { level })}</th></tr>
+							<tr>
+								<th>{t('library.detail.mv.damageType')}</th><th>
+									{t('library.detail.mv.scaling')}
+								</th><th>{t('library.detail.mv.kind')}</th><th class="num">
+									{t('library.detail.mv.column', { level })}
+								</th>
+							</tr>
 						</thead>
 						<tbody>
 							{#each sk.hits as h (h.id)}
 								<tr>
-									<td>{h.damageType}{#if h.condition}<div class="muted small">{h.condition}</div>{/if}</td>
+									<td>
+										{h.damageType}{#if h.condition}<div class="muted small">{h.condition}</div>{/if}
+									</td>
 									<td class="muted">{h.scaling}</td>
 									<td class="muted">{h.kind}</td>
 									<td class="num">{fmt(h.mv[level - 1])}</td>
@@ -229,9 +296,21 @@
 		{/each}
 	</div>
 
-	<div id="panel-sequence" class="block" role="tabpanel" tabindex="0" aria-labelledby="tab-sequence" hidden={active !== 'sequence'}>
+	<div
+		id="panel-sequence"
+		class="block"
+		role="tabpanel"
+		tabindex="0"
+		aria-labelledby="tab-sequence"
+		hidden={active !== 'sequence'}
+	>
 		{#if seqTranslated}
-			<button type="button" class="toggle" aria-pressed={showOtherSeq} onclick={() => (showOtherSeq = !showOtherSeq)}>
+			<button
+				type="button"
+				class="toggle"
+				aria-pressed={showOtherSeq}
+				onclick={() => (showOtherSeq = !showOtherSeq)}
+			>
 				{toggleLabel(showOtherSeq)}
 			</button>
 		{/if}
@@ -241,7 +320,9 @@
 					<span class="sn" aria-hidden="true">S{sq.index}</span>
 					<div>
 						<h3><span class="visually-hidden">S{sq.index}, </span>{sq.name}</h3>
-						{#each paragraphs(sq.description, showOtherSeq) as para, k (k)}<p class="desc">{para}</p>{/each}
+						{#each paragraphs(sq.description, showOtherSeq) as para, k (k)}<p class="desc">
+								{para}
+							</p>{/each}
 					</div>
 				</li>
 			{/each}

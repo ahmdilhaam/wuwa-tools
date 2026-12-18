@@ -11,10 +11,7 @@ const skillFiles = import.meta.glob<CharacterSkills>('../../../../lib/data/game/
 
 // Prerender every character slug, each in Indonesian (no prefix) and English.
 export function entries() {
-	return characterViews.flatMap((v) => [
-		{ slug: v.game.slug },
-		{ lang: 'en', slug: v.game.slug }
-	]);
+	return characterViews.flatMap((v) => [{ slug: v.game.slug }, { lang: 'en', slug: v.game.slug }]);
 }
 
 export async function load({ params }: { params: { slug: string; lang?: string } }) {

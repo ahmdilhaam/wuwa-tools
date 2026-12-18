@@ -66,8 +66,9 @@
 				<a
 					href={localize(item.href)}
 					aria-current={page.url.pathname.startsWith(localize(item.href)) ? 'page' : undefined}
-					>{t(item.label)}</a
 				>
+					{t(item.label)}
+				</a>
 			{/each}
 		</nav>
 		<div class="lang" role="group" aria-label={t('layout.language')}>

@@ -18,7 +18,7 @@ export const elementLabels: Record<Element, string> = {
 	havoc: 'Havoc'
 };
 
-export type EnemyElement = Element | 'physical';
+type EnemyElement = Element | 'physical';
 
 /** Dictionary keys for rarity labels; translate at render time via t(). */
 export const rarityKeys: Record<MonsterClass, DictKey> = {
@@ -82,6 +82,7 @@ export function filterPresets(
 ): EnemyPreset[] {
 	const q = query.trim().toLowerCase();
 	return list.filter(
-		(p) => (rarity === 'all' || p.rarity === rarity) && (q === '' || p.name.toLowerCase().includes(q))
+		(p) =>
+			(rarity === 'all' || p.rarity === rarity) && (q === '' || p.name.toLowerCase().includes(q))
 	);
 }

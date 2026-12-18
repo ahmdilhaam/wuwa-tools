@@ -34,7 +34,8 @@
 		return lang === 'en' ? p.en : p.id || p.en;
 	};
 	const translated = $derived(list.some((w) => w.passive.r1.id !== w.passive.r1.en));
-	const secondaryUnit = (name: string) => (name.endsWith('%') || name.startsWith('Crit') || name === 'Energy Regen' ? '%' : '');
+	const secondaryUnit = (name: string) =>
+		name.endsWith('%') || name.startsWith('Crit') || name === 'Energy Regen' ? '%' : '';
 </script>
 
 <svelte:head>
@@ -43,7 +44,13 @@
 
 <div class="page-head">
 	<h1>{t('library.weapons.title')}</h1>
-	<p>{t('library.weapons.introCount', { count: list.length })}{#if !translated && getLocale() === 'id'} {t('library.weapons.introPassiveEnglish')}{/if} {t('library.weapons.introUsers')}</p>
+	<p>
+		{t('library.weapons.introCount', {
+			count: list.length
+		})}{#if !translated && getLocale() === 'id'}
+			{t('library.weapons.introPassiveEnglish')}{/if}
+		{t('library.weapons.introUsers')}
+	</p>
 </div>
 
 <div class="filters">
@@ -96,20 +103,33 @@
 					<td>{w.type}</td>
 					<td><Rarity rarity={w.rarity} /></td>
 					<td class="num">{w.atk90}</td>
-					<td class="num"><span class="muted">{w.secondary.name}</span> {w.secondary.value90}{secondaryUnit(w.secondary.name)}</td>
+					<td class="num">
+						<span class="muted">{w.secondary.name}</span>
+						{w.secondary.value90}{secondaryUnit(w.secondary.name)}
+					</td>
 					<td class="users">{hand?.users.join(', ') ?? '—'}</td>
 					<td class="passive">
 						<details>
 							<summary>{w.passive.name}</summary>
-							<div class="segmented" role="group" aria-label={t('library.weapons.refinement', { name: w.name })}>
+							<div
+								class="segmented"
+								role="group"
+								aria-label={t('library.weapons.refinement', { name: w.name })}
+							>
 								{#each [1, 2, 3, 4, 5] as n (n)}
-									<button type="button" aria-pressed={r === n} onclick={() => (refine[w.id] = n)}>R{n}</button>
+									<button type="button" aria-pressed={r === n} onclick={() => (refine[w.id] = n)}>
+										R{n}
+									</button>
 								{/each}
 							</div>
 							<p class="desc">{passiveText(w, r)}</p>
 							{#if translated}
-								<label class="orig muted"><input type="checkbox" bind:checked={showOther} />
-									{getLocale() === 'en' ? t('library.toggle.showTranslation') : t('library.toggle.showOriginal')}</label>
+								<label class="orig muted">
+									<input type="checkbox" bind:checked={showOther} />
+									{getLocale() === 'en'
+										? t('library.toggle.showTranslation')
+										: t('library.toggle.showOriginal')}
+								</label>
 							{/if}
 						</details>
 					</td>

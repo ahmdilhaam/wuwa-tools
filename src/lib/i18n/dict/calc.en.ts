@@ -5,7 +5,8 @@ export const calc_en = {
 	page: {
 		title: 'Damage calculator',
 		metaTitle: 'Damage calculator - WuWa Tools',
-		intro: 'Work out the damage of a single hit from the skill, your stats, and the enemy. Results update as you type.',
+		intro:
+			'Work out the damage of a single hit from the skill, your stats, and the enemy. Results update as you type.',
 		modeLabel: 'Calculator mode',
 		modeSingle: 'Single hit',
 		modeCompare: 'Compare builds',
@@ -94,13 +95,15 @@ export const calc_en = {
 		eleDmg: 'Element DMG (%)',
 		eleDmgHint: 'Elemental DMG Bonus from the attributes page, e.g. Aero DMG Bonus.',
 		damageType: 'DMG type',
-		damageTypeHint: "This hit's damage type. Not always the same as the skill name; see the classification table.",
+		damageTypeHint:
+			"This hit's damage type. Not always the same as the skill name; see the classification table.",
 		typeDmg: 'DMG type bonus (%)',
 		typeDmgHint: 'Bonus for that damage type, e.g. Resonance Skill DMG Bonus.',
 		generalDmg: 'General DMG (%)',
 		generalDmgHint: 'DMG Bonus that applies to all attacks.',
 		combat: 'In-combat bonus (%)',
-		combatHint: "Active buffs that don't show on the attributes page, e.g. echo set 5pc or team buffs.",
+		combatHint:
+			"Active buffs that don't show on the attributes page, e.g. echo set 5pc or team buffs.",
 		amplify: 'Amplify (%)',
 		amplifyHint: 'DMG amplification (Amplify/Deepen). Calculated separately from DMG Bonus.',
 		special: 'Special DMG (%)',
@@ -162,7 +165,8 @@ export const calc_en = {
 		r2Text:
 			'The in-game attributes page already includes weapon passives, permanent inherent skills, and 2pc echo set bonuses. Do not add them again. Add only buffs that trigger in combat separately (e.g. 5pc on-field, Searing Feather stacks).',
 		r3Title: 'Rule 3: Enemy base RES',
-		r3Text: "Base RES is 10% for every element and 40% for the enemy's own element. Never assume 0%.",
+		r3Text:
+			"Base RES is 10% for every element and 40% for the enemy's own element. Never assume 0%.",
 		r4Title: 'Rule 4: DEF Ignore',
 		r4Text:
 			"DEF Ignore reduces the enemy's DEF before the formula; it is not part of the attacker level term. DEF Reduction (a debuff on the enemy) is applied before DEF Ignore.",
