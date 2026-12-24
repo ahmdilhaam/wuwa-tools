@@ -22,6 +22,15 @@ export const id = {
 		footer: {
 			dataFrom: 'Data game dari',
 			disclaimer: 'Proyek penggemar, tidak berafiliasi dengan Kuro Games.'
+		},
+		error: {
+			pageTitle: 'Error {status} — WuWa Tools',
+			notFoundTitle: 'Halaman tidak ditemukan',
+			notFoundText: 'Alamat yang kamu buka tidak ada atau sudah dipindahkan.',
+			title: 'Terjadi kesalahan',
+			text: 'Halaman gagal dimuat. Coba muat ulang; kalau masih gagal, kembali ke beranda.',
+			home: 'Ke beranda',
+			reload: 'Muat ulang'
 		}
 	},
 	characters: {

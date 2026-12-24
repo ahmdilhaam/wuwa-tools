@@ -4,6 +4,8 @@ Development-process log for agents. Product history is in `git log`; there is no
 
 ## 2026-12-24
 
+- Vercel Speed Insights added (`sveltekit-next` entry; the plain `sveltekit` entry crashes hydration with `app_stores_removed` on SvelteKit 3). Styled, localized error pages (`ErrorView.svelte`, `+error.svelte` x2, catch-all 404 route, `layout.error.*` keys, adapter `fallback: '404.html'`). e2e: 404 tests added, Speed Insights script stubbed. 99 unit, 20 e2e, check, eslint, knip pass.
+
 - `bun run sync --no-cache` (patch 4.0): new character Anna, new weapons Nightmare's Desire and Old Fang, sonata sets Thorns of Ambition and Vow for Tomorrow, 22 echoes, 14 monsters. Anna's skill overlay and 9 weapon passives translated; Anna build advice added to `fusion.md` (Prydwen, Mobalytics, WuWaBuild); characters.json regenerated (62 characters, `convert-characters.ts` expected count 62).
 - `localizeIcons` in `scripts/sync-encore.ts`: an HTTP 404 icon is now a warning (remote URL kept) instead of aborting the sync; other errors stay fatal.
 - Unreleased content policy: Lucielle and Meow are announced but not released, so they are listed in `src/lib/data/upcoming.json`, skipped by sync, and shown only as "Coming soon" (`library.comingSoon`). Removed their data, skill overlays and build advice. Guard test: `src/lib/data/upcoming.test.ts`.

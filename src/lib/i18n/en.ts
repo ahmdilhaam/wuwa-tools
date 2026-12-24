@@ -24,6 +24,15 @@ export const en = {
 		footer: {
 			dataFrom: 'Game data from',
 			disclaimer: 'Fan project, not affiliated with Kuro Games.'
+		},
+		error: {
+			pageTitle: 'Error {status} — WuWa Tools',
+			notFoundTitle: 'Page not found',
+			notFoundText: 'The address you opened does not exist or has moved.',
+			title: 'Something went wrong',
+			text: 'The page failed to load. Try reloading; if it keeps failing, go back home.',
+			home: 'Back to home',
+			reload: 'Reload'
 		}
 	},
 	characters: {

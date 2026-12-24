@@ -10,7 +10,7 @@ Content is read-only reference data plus a client-side calculator. Commit d2acf9
 
 ## Decision
 
-Use SvelteKit with `adapter-static`, `prerender = true`, `trailingSlash = 'always'` (`src/routes/[[lang=lang]]/+layout.ts`), prerender entries `['*', '/en/']`, no `fallback`.
+Use SvelteKit with `adapter-static`, `prerender = true`, `trailingSlash = 'always'` (`src/routes/[[lang=lang]]/+layout.ts`), prerender entries `['*', '/en/']`, `fallback: '404.html'` (added for the 404 page; see ARCHITECTURE).
 
 ## Alternatives
 

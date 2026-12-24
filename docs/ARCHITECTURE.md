@@ -42,6 +42,8 @@ flowchart TD
 
 - All routes live under `src/routes/[[lang=lang]]/`. Matcher `src/params.ts`: only `en` matches; Indonesian has no prefix.
 - `+layout.ts`: `prerender = true`, `trailingSlash = 'always'`.
+- Errors: `src/lib/ui/ErrorView.svelte` is shared by `routes/[[lang=lang]]/+error.svelte` (inside the site layout, localized) and `routes/+error.svelte` (root fallback with its own CSS, used when the layout itself fails). `routes/[[lang=lang]]/[...rest]/+page.ts` throws 404 for unmatched URLs; the adapter writes `404.html` (`fallback`) so Vercel serves it with status 404 and the client router renders the page.
+- Speed Insights: `injectSpeedInsights()` from `@vercel/speed-insights/sveltekit-next` in `+layout.svelte`. Do not use `@vercel/speed-insights/sveltekit`: it imports `$app/stores`, removed in SvelteKit 3 (`app_stores_removed`). The script URL `/_vercel/speed-insights/script.js` exists only on Vercel; e2e stubs it.
 - `vite.config.ts`: `prerender.entries = ['*', '/en/']`. `characters/[slug]/+page.ts` exports `entries()` producing every slug for both languages.
 - Locale at runtime = `page.params.lang === 'en' ? 'en' : 'id'` (`getLocale()`); `t()` resolves dotted keys in the typed dictionaries.
 - Language switcher links preserve query/hash only after mount (`enableLocationSuffix`), because query/hash can't be read during prerender and must match SSR output at hydration.
