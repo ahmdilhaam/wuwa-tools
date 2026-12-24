@@ -2,6 +2,7 @@
 	import favicon from '#lib/assets/favicon.svg';
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
+	import { injectSpeedInsights } from '@vercel/speed-insights/sveltekit-next';
 	import {
 		enableLocationSuffix,
 		localize,
@@ -33,6 +34,8 @@
 	];
 
 	const current = $derived<Locale>(page.params.lang === 'en' ? 'en' : 'id');
+
+	injectSpeedInsights();
 
 	onMount(enableLocationSuffix);
 
