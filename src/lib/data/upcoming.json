@@ -1,0 +1,19 @@
+{
+	"characters": [
+		{
+			"slug": "lucielle",
+			"name": "Lucielle",
+			"element": "spectro",
+			"rarity": 5,
+			"weaponType": "Pistols"
+		}
+	],
+	"weapons": [
+		{
+			"id": 21030086,
+			"name": "Meow",
+			"type": "Pistols",
+			"rarity": 5
+		}
+	]
+}

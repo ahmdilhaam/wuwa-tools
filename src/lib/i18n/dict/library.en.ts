@@ -4,6 +4,7 @@ import type { library_id } from './library.id.ts';
 export const library_en = {
 	pageTitle: '{name} — WuWa Tools',
 	stars: '{count} stars',
+	comingSoon: 'Coming soon',
 	toggle: {
 		showOriginal: 'Show original text (English)',
 		showTranslation: 'Show Indonesian translation'

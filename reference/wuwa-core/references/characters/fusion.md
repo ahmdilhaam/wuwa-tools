@@ -562,3 +562,46 @@
   - Ghost Shroud comes from shields and converts to Fusion DMG Bonus via the Intro Skill.
   - Shadow Step dodge deals fixed Basic Attack damage and is not affected by DMG bonuses.
   - Game8 notes his kit lacks Tune Shifting and Negative Status mechanics, and mentions possible late-patch weakening.
+
+### Anna — Support / Buffer / Sub-DPS (Fusion)
+**Source:** Prydwen (22 Dec 2026) — https://www.prydwen.gg/wuthering-waves/characters/anna | Mobalytics (23 Dec 2026) — https://mobalytics.gg/wuthering-waves/characters/anna-build-guide | WuWaBuild (23 Dec 2026) — https://www.wuwabuild.com/resonators/anna/build (patch 4.0, released 22 Dec 2026; kit numbers match encore.moe data)
+- **Echo:** Tune Concord mode: 5pc Thorns of Ambition, Polemos main (3-4-3-1-1; set gives the incoming Resonator 40% ATK for 15s after Outro, Polemos adds 10% more; only works while Anna is in Resonance Mode - Tune Concord) | Tune Rupture mode: 5pc Pact of Neonlight Leap, Hyvatia main (15% ATK plus up to 15% more from Tune Break Boost, Hyvatia adds 10% DMG Bonus; needs an Off-Tune Buildup Rate provider such as Mornye for the full effect)
+  - Fallback / no Mornye: 5pc Moonlit Clouds + Impermanence Heron (+12% DMG Bonus) or 5pc Reel of Spliced Memories + Voidwing Moth (Mobalytics)
+  - 4-cost main stat: CRIT Rate or CRIT DMG (whichever is lower)
+  - 3-cost: Fusion DMG Bonus (second 3-cost: Fusion DMG Bonus or ATK%)
+  - 1-cost: ATK% × 2
+- **Weapons:**
+  - BiS sig: Nightmare's Desire (R1) — 587 ATK, 24.3% CRIT Rate, 12% ATK, 12% Basic Attack DMG Bonus after Resonance Skill, and 24% team DMG Bonus for 30s after she inflicts Tune Concord/Rupture - Shifting; her only weapon with a team-wide buff
+  - 5-star alternatives (about 91-94% of sig per Prydwen): Rime-Draped Sprouts, Whispers of Sirens, Stringmaster, Lethean Elegy
+  - Best permanent 5-star: Cosmic Ripples (ATK%, some Energy Regen and Basic Attack DMG Bonus; no CRIT)
+  - 4-star: Radiant Dawn and Augment (Pioneer Podcast, solid effects), Fusion Accretion (placeholder)
+  - Her Outro buffs are weapon-independent; the weapon only changes personal damage (except Nightmare's Desire)
+- **Stats:** ATK 1800-2500+, HP 16,500+, DEF 1150+, CRIT Rate 60-90%, CRIT DMG 210-280%, Energy Regen 106-128% (about 120% for smooth rotations; lower end in Suoming + Mornye, higher end in Aemeath + Mornye), Fusion DMG Bonus 30-70%
+- **Forte priority:** Forte Circuit (1st; raises her strongest enhanced Skill and her Tune Rupture/Concord DMG) > Resonance Liberation > Basic Attack > Resonance Skill / Intro Skill (Basic, Skill and Intro can be left lower at a small damage loss)
+- **Substats:** Energy Regen (until satisfied) > CRIT Rate = CRIT DMG > ATK% > ATK > Basic Attack DMG Bonus
+  - WuWaBuild ranks CRIT Rate = CRIT DMG above Energy Regen; Prydwen ranks Energy Regen first
+- **Teams:**
+  - Best (Tune Rupture): Aemeath + Anna + Mornye (Anna on Pact of Neonlight Leap; full Fusion; slightly stronger than Lynae in that slot)
+  - Best (Tune Concord): Suoming + Anna + Mornye (Anna's Outro gives a large Basic Attack DMG Amp; Shorekeeper is an equal option for Mornye, since Mornye matters less when Tune Break is not the main damage source)
+  - Mono Fusion: Aemeath + Anna + Lupa (Lupa also works with Jingran or Galbrena as the damage dealer)
+  - Other Rupture options listed by WuWaBuild: Lupa + Denia, Lynae + Mornye, Sanhua + Mornye
+  - Concord mode is splashable in many teams for generalist buffs; best with a Basic Attack damage dealer
+- **Rotation:**
+  - Intro → Skill (cancel on the first hit with Liberation) → Resonance Liberation → Skill: Pyre of Desire (enter Eclipse Phantom) → Skill: Voracity: Thorncage → Basic/Heavy Crescent Moon 2 → 3 → 4 (cancel the end lag with Skill) → Skill: Voracity: Eclipse → Outro
+  - Basic Attack 4 must be cast: it consumes the 40 Bloodthirst from Liberation and gives the incoming Resonator Bloodbathed (up to 40% DMG Bonus for 16s). Intro always clears Forte, and she has no Swap Cancel windows; quickswapping loses buffs and damage
+  - Cast the Echo at any point (Polemos/Hyvatia); with Moonlit Clouds, Swap Cancel Impermanence Heron at the end. Her Echo damage can proc Tune Concord even when she is off-field
+  - At S6, delaying Crescent Moon 4 by about 0.5s and pressing Basic Attack casts Finale instead: more personal damage on Voracity: Eclipse, but no team buffs (only useful if the damage dealer is not S6)
+- **Sequences:**
+  - S1: Weak for the team — doubles her Crescent Moon Waltz multipliers and adds interruption immunity (Mobalytics: does not increase team damage much)
+  - S2: Strong — Bloodbathed Resonators gain up to +40% DMG Bonus in Tune Rupture mode or up to +60 Tune Break Boost in Tune Concord mode (the Concord part has no payoff until a Tune Concord damage dealer is released; still good for Aemeath teams)
+  - S3: Personal — +80% multipliers on Voracity: Eclipse / Evernight and +20 Bloodthirst from Finale; Main DPS use is still awkward because she cannot extend her damage rotation
+  - S4: +20% ATK
+  - S5: +50% Liberation multiplier
+  - S6: Strong — Outro grants the incoming Resonator +25% All DMG Amplification for 16s, extra Eclipse DMG Bonus per Bloodthirst, and +300% CRIT DMG on Phantom Basics and Eclipse every 25s after Pyre of Desire
+  - S0 is complete; Prydwen and WuWaBuild name S2, S3 and S6 as the nodes worth pulling for
+- **Notes:**
+  - 5-star Fusion Rectifier, a Lynae-style generalist buffer (Prydwen rates Hybrid T0.5 in Tower of Adversity); Mobalytics: outperforms Lynae in most of her teams except Strain teams and non-Rupture Liberation DMG dealers such as Hiyuki
+  - Almost all buffs go to the incoming Resonator only (lost on swap): Concord Outro 15% All DMG Amp + 25% Basic Attack DMG Amp for 16s; Rupture Outro 15% All DMG Amp, raised to 40% if the incoming Resonator applies Tune Rupture - Shifting; Bloodbathed up to 40% DMG Bonus; up to 40 Tune Break Boost (8 per 10% Off-Tune Buildup Rate above 100%, capped at 150%)
+  - Resonance Mode switches between Tune Concord (5 stacks of Tune Concord - Interfered, ignores DEF) and Tune Rupture; the two Shifting debuffs do not coexist
+  - Self-heals up to 5000 fixed HP every 25s (3000 Liberation, 2000 Pyre of Desire) and survives one fatal hit in Eclipse Phantom with at least 20 Blood Frenzy (20 min cooldown)
+  - Prydwen expects her to rise further once a dedicated Tune Concord team arrives; re-check Teams and Sequences then

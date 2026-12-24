@@ -38,6 +38,18 @@ import type {
 	WeaponType
 } from '../src/lib/data/game/types';
 
+/** Unreleased content (src/lib/data/upcoming.json): never synced, so nothing about it ships before release. */
+async function loadUpcoming(): Promise<{ slugs: Set<string>; weaponIds: Set<number> }> {
+	const j = JSON.parse(await readFile(resolve(root, 'src/lib/data/upcoming.json'), 'utf8')) as {
+		characters: Array<{ slug: string }>;
+		weapons: Array<{ id: number }>;
+	};
+	return {
+		slugs: new Set(j.characters.map((c) => c.slug)),
+		weaponIds: new Set(j.weapons.map((w) => w.id))
+	};
+}
+
 const BASE = 'https://api-v2.encore.moe/api';
 const root = resolve(import.meta.dirname, '..');
 const cacheDir = resolve(root, '.cache/encore');
@@ -187,6 +199,7 @@ async function syncCharacters(): Promise<{
 	const list = await api('en', 'character');
 	const roles = nonEmpty(list?.roleList, 'character');
 
+	const upcoming = await loadUpcoming();
 	const byKey = new Map<string, GameCharacter>();
 	for (const r of roles.sort((a: any, b: any) => a.Id - b.Id)) {
 		const name = need<string>(r.Name, 'character.Name');
@@ -195,6 +208,10 @@ async function syncCharacters(): Promise<{
 		if (!WEAPON_TYPES.includes(weaponType)) fail(`weaponType tak dikenal: ${weaponType}`);
 		const rarity = need<number>(r.QualityId, `character ${r.Id} QualityId`);
 		if (rarity !== 4 && rarity !== 5) fail(`rarity tak dikenal: ${rarity} (${name})`);
+		if (upcoming.slugs.has(kebab(name))) {
+			console.warn(`PERINGATAN: ${name} belum rilis (upcoming.json), dilewati.`);
+			continue;
+		}
 		const key = `${name}|${element}`;
 		const existing = byKey.get(key);
 		if (existing) {
@@ -344,7 +361,17 @@ async function localizeIcons(kind: string, urls: Iterable<string>): Promise<Map<
 	const keep = new Set<string>();
 	const map = new Map<string, string>();
 	await mapPool(unique, async (url) => {
-		const src = await binary(url);
+		let src: Buffer;
+		try {
+			src = await binary(url);
+		} catch (e) {
+			// Brand-new content can be listed before its icon is uploaded; keep the remote URL and re-sync later.
+			if (String((e as Error).message).endsWith('HTTP 404')) {
+				console.warn(`PERINGATAN: ikon belum tersedia (404), URL remote dipertahankan: ${url}`);
+				return;
+			}
+			throw e;
+		}
 		const out = await sharp(src)
 			.resize({ width: SMALL_ICON_WIDTH, withoutEnlargement: true })
 			.webp({ quality: 75, effort: 6 })
@@ -389,7 +416,12 @@ async function localizeSkillIcons(): Promise<number> {
 
 async function syncWeapons(): Promise<{ weapons: GameWeapon[]; idOk: boolean }> {
 	const list = await api('en', 'weapon');
-	const items = nonEmpty(list?.weapons, 'weapon');
+	const upcoming = await loadUpcoming();
+	const items = nonEmpty(list?.weapons, 'weapon').filter((w: { Id: number; Name?: string }) => {
+		const skip = upcoming.weaponIds.has(w.Id);
+		if (skip) console.warn(`PERINGATAN: senjata ${w.Name} belum rilis (upcoming.json), dilewati.`);
+		return !skip;
+	});
 	const probe = await api('id', `weapon/${items[0].Id}`);
 	const idOk = typeof probe?.Desc === 'string' && probe.Desc.length > 0;
 	if (!idOk)

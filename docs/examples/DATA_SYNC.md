@@ -15,6 +15,12 @@ There is no database; "migration" = regenerating committed JSON. Full table in r
 6. Review `git diff --stat src/lib/data/ static/img`, then `bun run test && bun run check && bun run build`.
 7. Commit `src/lib/data/i18n/` with the regenerated `src/lib/data/game/` together.
 
+## Unreleased content (do not leak)
+
+The API publishes characters and weapons before they are playable. Anything announced but not yet released is listed in `src/lib/data/upcoming.json` (name, element, rarity, weapon type only). `bun run sync` skips those slugs/ids, and the site shows them as "Segera hadir / Coming soon" tiles (characters list, home roster, weapons list) with no link, kit, icon, stats or build advice. Do not write build advice for them or mention them in other characters' advice (`src/lib/data/upcoming.test.ts` enforces this).
+
+On release day: remove the entry from `upcoming.json`, run `bun run sync`, `bun run i18n:extract`, translate, add build advice, bump the expected count in `scripts/convert-characters.ts`, update the home page counts.
+
 ## Pitfalls
 
 - Never hand-edit generated JSON; edits are overwritten on next sync.

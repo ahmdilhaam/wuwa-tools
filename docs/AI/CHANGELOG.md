@@ -2,6 +2,13 @@
 
 Development-process log for agents. Product history is in `git log`; there is no release changelog in the repo (so this file does not duplicate one).
 
+## 2026-12-24
+
+- `bun run sync --no-cache` (patch 4.0): new character Anna, new weapons Nightmare's Desire and Old Fang, sonata sets Thorns of Ambition and Vow for Tomorrow, 22 echoes, 14 monsters. Anna's skill overlay and 9 weapon passives translated; Anna build advice added to `fusion.md` (Prydwen, Mobalytics, WuWaBuild); characters.json regenerated (62 characters, `convert-characters.ts` expected count 62).
+- `localizeIcons` in `scripts/sync-encore.ts`: an HTTP 404 icon is now a warning (remote URL kept) instead of aborting the sync; other errors stay fatal.
+- Unreleased content policy: Lucielle and Meow are announced but not released, so they are listed in `src/lib/data/upcoming.json`, skipped by sync, and shown only as "Coming soon" (`library.comingSoon`). Removed their data, skill overlays and build advice. Guard test: `src/lib/data/upcoming.test.ts`.
+- Home page counts: sonata sets 39, weapons 127.
+
 ## 2026-12-17
 
 - Added husky (`.husky/pre-commit`: `bunx lint-staged`, `bun run check`), lint-staged, ESLint (`eslint.config.js`), Prettier (`.prettierrc`, `.prettierignore`), knip (`knip.json`), jsdom + jest-dom Vitest setup (`vitest-setup.ts`, `vite.config.ts` `test` block), Playwright (`playwright.config.ts`, `e2e/`), `scripts/optimize-images.mjs` (`images`, `prebuild`). New scripts: `lint`, `format`, `knip`, `test:unit`, `test:e2e`, `images`.

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import meta from '#lib/data/game/meta.json';
-	import { characterViews } from '#lib/data/merged.ts';
+	import { characterViews, upcomingCharacters } from '#lib/data/merged.ts';
 	import type { Element } from '#lib/data/types.ts';
 	import Portrait from '#lib/ui/Portrait.svelte';
 	import ElementChip from '#lib/ui/ElementChip.svelte';
@@ -26,21 +26,24 @@
 				element,
 				list: characterViews.filter(
 					({ game: c }) => c.element === element && c.name.toLowerCase().includes(q)
+				),
+				soon: upcomingCharacters.filter(
+					(c) => c.element === element && c.name.toLowerCase().includes(q)
 				)
 			}))
-			.filter((g) => g.list.length > 0);
+			.filter((g) => g.list.length > 0 || g.soon.length > 0);
 	});
 
 	const library = $derived([
 		{
 			href: '/echo-sets/',
 			title: t('layout.nav.echoSets'),
-			text: t('home.library.echoSets', { count: 37 })
+			text: t('home.library.echoSets', { count: 39 })
 		},
 		{
 			href: '/weapons/',
 			title: t('layout.nav.weapons'),
-			text: t('home.library.weapons', { count: 125 })
+			text: t('home.library.weapons', { count: 127 })
 		},
 		{ href: '/mechanics/', title: t('layout.nav.mechanics'), text: t('home.library.mechanics') }
 	]);
@@ -75,6 +78,12 @@
 								size={64}
 							/>
 						</a>
+					</li>
+				{/each}
+				{#each g.soon as c (c.slug)}
+					<li class="soon" title={`${c.name} (${t('library.comingSoon')})`}>
+						<Portrait name={c.name} element={c.element} rarity={c.rarity} size={64} />
+						<span class="tag">{t('library.comingSoon')}</span>
 					</li>
 				{/each}
 			</ul>
@@ -146,6 +155,17 @@
 	}
 	.wall a:hover {
 		filter: brightness(1.15);
+	}
+	.soon {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 2px;
+		opacity: 0.7;
+	}
+	.tag {
+		font-size: var(--fs-xs);
+		color: var(--violet);
 	}
 	.split {
 		display: grid;

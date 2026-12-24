@@ -2,6 +2,7 @@
 export const library_id = {
 	pageTitle: '{name} — WuWa Tools',
 	stars: '{count} bintang',
+	comingSoon: 'Segera hadir',
 	toggle: {
 		showOriginal: 'Tampilkan teks asli (Inggris)',
 		showTranslation: 'Tampilkan terjemahan (Indonesia)'

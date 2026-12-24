@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { elementOrder, weaponTypes } from '#lib/data/characters.ts';
-	import { characterViews } from '#lib/data/merged.ts';
+	import { characterViews, upcomingCharacters } from '#lib/data/merged.ts';
 	import type { Element, WeaponType } from '#lib/data/types.ts';
 	import Portrait from '#lib/ui/Portrait.svelte';
 	import ElementChip from '#lib/ui/ElementChip.svelte';
@@ -22,6 +22,18 @@
 				(role === '' || (build?.roles.includes(role) ?? false)) &&
 				(weapon === '' || c.weaponType === weapon)
 		)
+	);
+
+	// Announced but unreleased: name and type only, never linked (no page, no data).
+	const upcomingFiltered = $derived(
+		role !== ''
+			? []
+			: upcomingCharacters.filter(
+					(c) =>
+						c.name.toLowerCase().includes(query.trim().toLowerCase()) &&
+						(element === null || c.element === element) &&
+						(weapon === '' || c.weaponType === weapon)
+				)
 	);
 
 	function reset() {
@@ -101,9 +113,20 @@
 				<span class="badge">{t('library.characters.noBuild')}</span>
 			{/if}
 		</a>
-	{:else}
-		<p class="muted">{t('library.characters.empty')}</p>
 	{/each}
+	{#each upcomingFiltered as c (c.slug)}
+		<div class="tile soon" aria-label={`${c.name} (${t('library.comingSoon')})`}>
+			<Portrait name={c.name} element={c.element} rarity={c.rarity} />
+			<span class="name">{c.name}</span>
+			<span class="line">
+				<ElementChip element={c.element} /><span class="weapon muted">{c.weaponType}</span>
+			</span>
+			<span class="badge">{t('library.comingSoon')}</span>
+		</div>
+	{/each}
+	{#if filtered.length === 0 && upcomingFiltered.length === 0}
+		<p class="muted">{t('library.characters.empty')}</p>
+	{/if}
 </div>
 
 <style>
@@ -150,6 +173,13 @@
 	}
 	.tile:hover {
 		background: var(--surface-2);
+	}
+	.soon {
+		opacity: 0.7;
+		cursor: default;
+	}
+	.soon:hover {
+		background: var(--surface);
 	}
 	.name {
 		font-weight: 600;

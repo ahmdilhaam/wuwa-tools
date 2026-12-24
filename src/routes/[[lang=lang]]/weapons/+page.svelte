@@ -3,7 +3,7 @@
 	import type { GameWeapon, WeaponType } from '#lib/data/game/types.ts';
 	import { weaponTypes } from '#lib/data/characters.ts';
 	import { weapons as handWeapons, weaponNotes } from '#lib/data/weapons.ts';
-	import { normalizeName } from '#lib/data/merged.ts';
+	import { normalizeName, upcomingWeapons } from '#lib/data/merged.ts';
 	import Rarity from '#lib/ui/Rarity.svelte';
 	import { gameText, getLocale, t } from '#lib/i18n/index.svelte.ts';
 
@@ -19,6 +19,15 @@
 	const rarities = [5, 4, 3, 2, 1];
 	const filtered = $derived(
 		list.filter(
+			(w) =>
+				w.name.toLowerCase().includes(query.trim().toLowerCase()) &&
+				(type === '' || w.type === type) &&
+				(rarity === 0 || w.rarity === rarity)
+		)
+	);
+	// Announced but unreleased: name and type only, no stats or passive.
+	const upcomingFiltered = $derived(
+		upcomingWeapons.filter(
 			(w) =>
 				w.name.toLowerCase().includes(query.trim().toLowerCase()) &&
 				(type === '' || w.type === type) &&
@@ -134,9 +143,20 @@
 						</details>
 					</td>
 				</tr>
-			{:else}
-				<tr><td colspan="7" class="muted">{t('library.weapons.empty')}</td></tr>
 			{/each}
+			{#each upcomingFiltered as w (w.id)}
+				<tr class="soon">
+					<td>
+						<span class="nm"><strong>{w.name}</strong></span>
+					</td>
+					<td>{w.type}</td>
+					<td><Rarity rarity={w.rarity} /></td>
+					<td colspan="4"><span class="badge">{t('library.comingSoon')}</span></td>
+				</tr>
+			{/each}
+			{#if filtered.length === 0 && upcomingFiltered.length === 0}
+				<tr><td colspan="7" class="muted">{t('library.weapons.empty')}</td></tr>
+			{/if}
 		</tbody>
 	</table>
 </div>
@@ -175,6 +195,16 @@
 		border-radius: var(--radius-sm);
 		background: var(--surface-2);
 		flex: none;
+	}
+	.soon {
+		opacity: 0.7;
+	}
+	.badge {
+		font-size: var(--fs-xs);
+		padding: 0.1rem 0.5rem;
+		border-radius: var(--radius-sm);
+		background: var(--violet-soft);
+		color: var(--violet);
 	}
 	.users {
 		max-width: 24ch;

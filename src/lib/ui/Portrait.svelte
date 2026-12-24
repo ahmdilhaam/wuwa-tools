@@ -7,7 +7,7 @@
 		element,
 		rarity,
 		size
-	}: { src: string; name: string; element: Element; rarity: 4 | 5; size?: number } = $props();
+	}: { src?: string; name: string; element: Element; rarity: 4 | 5; size?: number } = $props();
 
 	let failed = $state(false);
 	const initials = $derived(
@@ -24,7 +24,7 @@
 	class:fluid={size === undefined}
 	style="--c: var(--el-{element}); {size ? `width:${size}px` : ''}"
 >
-	{#if failed}
+	{#if failed || !src}
 		<span class="ph" aria-label={name} role="img">{initials}</span>
 	{:else}
 		<img
